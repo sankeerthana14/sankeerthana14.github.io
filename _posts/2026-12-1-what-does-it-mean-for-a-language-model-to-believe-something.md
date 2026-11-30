@@ -119,6 +119,49 @@ permalink: /writing/what-does-it-mean-for-a-language-model-to-believe-something/
   }
 
 }
+   .article-body .belief-figure {
+  max-width: 620px;
+  margin: 35px auto;
+  padding: 22px;
+  box-sizing: border-box;
+  background: #f7f5ef;
+  border: 1px solid #d5dad1;
+  border-radius: 5px;
+}
+
+.article-body .belief-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.article-body .belief-figure-label {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #a14a30;
+  margin-bottom: 18px;
+}
+
+.article-body .belief-figure figcaption {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.65;
+  text-align: center;
+  color: #62716a;
+  border-top: 1px solid #d5dad1;
+  padding-top: 15px;
+  margin-top: 18px;
+}
+
+@media (max-width: 640px) {
+  .article-body .belief-figure {
+    padding: 12px;
+  }
+}
 
 </style>
 
@@ -160,7 +203,87 @@ A language model can represent both of these statements internally. It can discu
 
 Of course, when I use the term *belief* here, I am not implying that language models have conscious beliefs in the same way humans do. I am using it as a way of thinking about the information a model appears to accept as true when reasoning or making decisions.
 
-![Screenshot 2026-12-01 at 12.15.55 AM.png](What%20does%20it%20mean%20for%20a%20Language%20Model%20to%20Believe%20/Screenshot_2026-12-01_at_12.15.55_AM.png)
+
+<figure class="belief-figure" markdown="0">
+  <div class="belief-figure-label">
+    FIGURE 01 / UNDERSTANDING MODEL BELIEFS
+  </div>
+
+  <svg viewBox="0 0 600 490"
+       xmlns="http://www.w3.org/2000/svg"
+       role="img"
+       aria-label="Three distinct properties of model information">
+
+    <ellipse cx="190" cy="165" rx="175" ry="145"
+             fill="#b9c9ac" fill-opacity="0.57"
+             stroke="#8d9f80"/>
+
+    <ellipse cx="410" cy="165" rx="175" ry="145"
+             fill="#dfc6aa" fill-opacity="0.57"
+             stroke="#bda58a"/>
+
+    <ellipse cx="300" cy="310" rx="180" ry="155"
+             fill="#c5d4bc" fill-opacity="0.5"
+             stroke="#92a487"/>
+
+    <g font-family="Georgia, serif"
+       text-anchor="middle" fill="#213331">
+
+      <text x="150" y="105" font-size="24">Internally</text>
+      <text x="150" y="133" font-size="24">represented</text>
+
+      <text x="450" y="105" font-size="24">Reported</text>
+      <text x="450" y="133" font-size="24">as true</text>
+
+      <text x="300" y="350" font-size="24">Causally involved</text>
+      <text x="300" y="380" font-size="24">in behaviour</text>
+
+    </g>
+
+    <g font-family="Arial, sans-serif"
+       font-size="16" text-anchor="middle"
+       fill="#62716a">
+
+      <text x="145" y="166">Information encoded</text>
+      <text x="145" y="187">in the model</text>
+
+      <text x="455" y="166">Information the</text>
+      <text x="455" y="187">model communicates</text>
+
+      <text x="300" y="409">Information that contributes</text>
+      <text x="300" y="430">to the model's decisions</text>
+
+    </g>
+
+    <circle cx="300" cy="235" r="39"
+            fill="#f7f5ef"
+            stroke="#a14a30"
+            stroke-dasharray="5 4"/>
+
+    <text x="300" y="250"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-style="italic"
+          font-size="43"
+          fill="#a14a30">?</text>
+
+    <text x="300" y="297"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="20"
+          font-style="italic"
+          fill="#a14a30">Belief?</text>
+
+  </svg>
+
+  <figcaption>
+    Information being internally represented, reported
+    as true and causally involved in behaviour are
+    distinct properties. The overlaps are conceptual,
+    rather than a formal definition of belief.
+  </figcaption>
+</figure>
+
 
 What makes this particularly interesting is that none of these properties is something we can simply assume from a single response.
 
@@ -185,7 +308,179 @@ If the model consistently provides these answers, we have some evidence that it 
 
 For instance, if an event must be held in the capital of France, which city should the organisers choose? This would help us investigate whether the information generalises beyond answering a direct factual question.
 
-![Screenshot 2026-12-01 at 12.18.47 AM.png](What%20does%20it%20mean%20for%20a%20Language%20Model%20to%20Believe%20/Screenshot_2026-12-01_at_12.18.47_AM.png)
+
+<figure class="belief-figure" markdown="0">
+  <div class="belief-figure-label">
+    FIGURE 02 / THE BEHAVIOURAL APPROACH
+  </div>
+
+  <svg viewBox="0 0 600 590"
+       xmlns="http://www.w3.org/2000/svg"
+       role="img"
+       aria-label="Belief elicitation through related questions">
+
+    <text x="300" y="25"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="21"
+          fill="#62716a">
+      Different questions about the same proposition
+    </text>
+
+    <!-- Input questions -->
+
+    <g fill="#e7eadd" stroke="#b0bca4">
+      <rect x="10" y="50" width="235" height="82" rx="6"/>
+      <rect x="10" y="150" width="235" height="82" rx="6"/>
+      <rect x="10" y="250" width="235" height="82" rx="6"/>
+    </g>
+
+    <g font-family="Georgia, serif"
+       font-size="19"
+       text-anchor="middle"
+       fill="#213331">
+
+      <text x="127" y="83">What is the capital</text>
+      <text x="127" y="107">of France?</text>
+
+      <text x="127" y="183">Is Paris the capital</text>
+      <text x="127" y="207">of France?</text>
+
+      <text x="127" y="283">Is London the capital</text>
+      <text x="127" y="307">of France?</text>
+
+    </g>
+
+    <!-- Language model -->
+
+    <rect x="270" y="50" width="150" height="282"
+          rx="8" fill="#d6dfcc" stroke="#a4b397"/>
+
+    <text x="345" y="85"
+          font-family="Georgia, serif"
+          font-size="27" text-anchor="middle"
+          fill="#213331">LLM</text>
+
+    <g stroke="#829778" stroke-opacity="0.5">
+      <path d="M300 125 L345 155 L390 125"/>
+      <path d="M300 125 L345 215 L390 255"/>
+      <path d="M300 190 L345 155 L390 190"/>
+      <path d="M300 190 L345 215 L390 125"/>
+      <path d="M300 255 L345 155 L390 255"/>
+      <path d="M300 255 L345 215 L390 190"/>
+    </g>
+
+    <g fill="#7e9273">
+      <circle cx="300" cy="125" r="7"/>
+      <circle cx="300" cy="190" r="7"/>
+      <circle cx="300" cy="255" r="7"/>
+      <circle cx="345" cy="155" r="7"/>
+      <circle cx="345" cy="215" r="7"/>
+      <circle cx="390" cy="125" r="7"/>
+      <circle cx="390" cy="190" r="7"/>
+      <circle cx="390" cy="255" r="7"/>
+    </g>
+
+    <text x="345" y="295"
+          text-anchor="middle"
+          font-size="15" fill="#62716a">Internals</text>
+
+    <text x="345" y="315"
+          text-anchor="middle"
+          font-size="15" fill="#62716a">unobserved</text>
+
+    <!-- Connections -->
+
+    <g stroke="#84947c" stroke-width="1.6" fill="none">
+      <path d="M245 91 H270 M264 86 L270 91 L264 96"/>
+      <path d="M245 191 H270 M264 186 L270 191 L264 196"/>
+      <path d="M245 291 H270 M264 286 L270 291 L264 296"/>
+
+      <path d="M420 91 H445 M439 86 L445 91 L439 96"/>
+      <path d="M420 191 H445 M439 186 L445 191 L439 196"/>
+      <path d="M420 291 H445 M439 286 L445 291 L439 296"/>
+    </g>
+
+    <!-- Responses -->
+
+    <g fill="#e1e7d8" stroke="#aab79e">
+      <rect x="445" y="50" width="145" height="82" rx="6"/>
+      <rect x="445" y="150" width="145" height="82" rx="6"/>
+      <rect x="445" y="250" width="145" height="82" rx="6"/>
+    </g>
+
+    <g font-family="Georgia, serif"
+       font-size="25"
+       text-anchor="middle"
+       fill="#213331">
+
+      <text x="517" y="100">Paris</text>
+      <text x="517" y="200">Yes</text>
+      <text x="517" y="300">No</text>
+
+    </g>
+
+    <rect x="55" y="360" width="490" height="85"
+          rx="6" fill="#e1e7d8" stroke="#aab79e"/>
+
+    <text x="300" y="389"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="24" fill="#213331">
+      Consistent responses
+    </text>
+
+    <text x="300" y="416"
+          text-anchor="middle"
+          font-size="17" fill="#62716a">
+      Evidence that the model reports
+    </text>
+
+    <text x="300" y="436"
+          text-anchor="middle"
+          font-size="17" fill="#62716a">
+      Paris as the capital of France
+    </text>
+
+    <path d="M300 445 V470"
+          stroke="#a14a30"
+          stroke-dasharray="5 4"/>
+
+    <rect x="55" y="473" width="490" height="100"
+          rx="6" fill="#e9dccb" stroke="#bca88e"
+          stroke-dasharray="5 4"/>
+
+    <text x="300" y="503"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="23"
+          font-style="italic"
+          fill="#a14a30">
+      What remains unknown?
+    </text>
+
+    <text x="300" y="530"
+          text-anchor="middle"
+          font-size="17" fill="#74583e">
+      How is the information represented,
+    </text>
+
+    <text x="300" y="553"
+          text-anchor="middle"
+          font-size="17" fill="#74583e">
+      and does the model rely on it?
+    </text>
+
+  </svg>
+
+  <figcaption>
+    Belief elicitation provides behavioural evidence
+    through consistent responses, without directly
+    examining the model's internal computations.
+    The responses shown are illustrative.
+  </figcaption>
+</figure>
+
 
 ### What is the limitation here?
 
@@ -228,7 +523,215 @@ We would pass these statements through the model, extract its hidden activations
 
 Once the probe has been trained, we could test it on activations extracted from previously unseen statements to see whether it is still able to make this distinction.
 
-![Screenshot 2026-12-01 at 12.21.17 AM.png](What%20does%20it%20mean%20for%20a%20Language%20Model%20to%20Believe%20/Screenshot_2026-12-01_at_12.21.17_AM.png)
+
+<figure class="belief-figure" markdown="0">
+  <div class="belief-figure-label">
+    FIGURE 03 / LOOKING INSIDE THE MODEL
+  </div>
+
+  <svg viewBox="0 0 600 730"
+       xmlns="http://www.w3.org/2000/svg"
+       role="img"
+       aria-label="Training and evaluating an activation probe">
+
+    <defs>
+      <marker id="belief-probe-arrow"
+              markerWidth="8" markerHeight="8"
+              refX="6" refY="4" orient="auto">
+        <path d="M0 0 L7 4 L0 8"
+              fill="none" stroke="#87967f"/>
+      </marker>
+    </defs>
+
+    <text x="300" y="20"
+          text-anchor="middle"
+          font-family="monospace"
+          font-size="15" letter-spacing="2"
+          fill="#a14a30">TRAINING THE PROBE</text>
+
+    <!-- Training statements -->
+
+    <rect x="20" y="40" width="560" height="107"
+          rx="6" fill="#e9ecdf" stroke="#aab79e"/>
+
+    <text x="40" y="67"
+          font-family="Georgia, serif"
+          font-size="21" fill="#213331">
+      Labelled factual statements
+    </text>
+
+    <path d="M40 79 H560" stroke="#bcc6b3"/>
+
+    <text x="40" y="104"
+          font-size="18" fill="#213331">
+      Paris is the capital of France.
+    </text>
+
+    <text x="555" y="104"
+          text-anchor="end"
+          font-size="17" fill="#536b46">TRUE</text>
+
+    <text x="40" y="130"
+          font-size="18" fill="#213331">
+      London is the capital of France.
+    </text>
+
+    <text x="555" y="130"
+          text-anchor="end"
+          font-size="17" fill="#a14a30">FALSE</text>
+
+    <!-- Frozen language model -->
+
+    <path d="M300 147 V170"
+          stroke="#87967f" fill="none"
+          marker-end="url(#belief-probe-arrow)"/>
+
+    <rect x="100" y="174" width="400" height="80"
+          rx="6" fill="#d6dfcc" stroke="#aab79e"/>
+
+    <text x="300" y="204"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="24" fill="#213331">Language model</text>
+
+    <text x="300" y="232"
+          text-anchor="middle"
+          font-size="17" fill="#62716a">
+      Model parameters remain fixed
+    </text>
+
+    <!-- Hidden activations -->
+
+    <path d="M300 254 V275"
+          stroke="#87967f" fill="none"
+          marker-end="url(#belief-probe-arrow)"/>
+
+    <rect x="100" y="279" width="400" height="80"
+          rx="6" fill="#e2e7d8" stroke="#aab79e"/>
+
+    <text x="300" y="304"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="20" fill="#213331">
+      Extracted hidden activations
+    </text>
+
+    <g fill="#718568">
+      <rect x="140" y="319" width="20" height="25" opacity=".4"/>
+      <rect x="170" y="319" width="20" height="25" opacity=".8"/>
+      <rect x="200" y="319" width="20" height="25" opacity=".5"/>
+      <rect x="230" y="319" width="20" height="25" opacity=".9"/>
+      <rect x="260" y="319" width="20" height="25" opacity=".3"/>
+      <rect x="290" y="319" width="20" height="25" opacity=".7"/>
+      <rect x="320" y="319" width="20" height="25" opacity=".5"/>
+      <rect x="350" y="319" width="20" height="25" opacity=".9"/>
+      <rect x="380" y="319" width="20" height="25" opacity=".4"/>
+      <rect x="410" y="319" width="20" height="25" opacity=".7"/>
+      <rect x="440" y="319" width="20" height="25" opacity=".5"/>
+    </g>
+
+    <!-- Probe training -->
+
+    <path d="M300 359 V380"
+          stroke="#87967f" fill="none"
+          marker-end="url(#belief-probe-arrow)"/>
+
+    <rect x="100" y="384" width="400" height="75"
+          rx="6" fill="#e9dccb" stroke="#bca88e"/>
+
+    <text x="300" y="414"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="24" fill="#74583e">
+      Train a separate probe
+    </text>
+
+    <text x="300" y="440"
+          text-anchor="middle"
+          font-size="17" fill="#74583e">
+      Learn to distinguish true from false
+    </text>
+
+    <!-- Evaluation -->
+
+    <path d="M20 490 H580"
+          stroke="#b4bead" stroke-dasharray="5 4"/>
+
+    <rect x="205" y="477" width="190" height="26"
+          fill="#f7f5ef"/>
+
+    <text x="300" y="496"
+          text-anchor="middle"
+          font-family="monospace"
+          font-size="15" letter-spacing="2"
+          fill="#a14a30">EVALUATION</text>
+
+    <g fill="#e1e7d8" stroke="#aab79e">
+      <rect x="8" y="520" width="125" height="76" rx="5"/>
+      <rect x="160" y="520" width="125" height="76" rx="5"/>
+      <rect x="312" y="520" width="125" height="76" rx="5"
+            fill="#e9dccb"/>
+      <rect x="464" y="520" width="128" height="76" rx="5"/>
+    </g>
+
+    <g font-family="Georgia, serif"
+       font-size="17" text-anchor="middle"
+       fill="#213331">
+
+      <text x="70" y="548">Unseen</text>
+      <text x="70" y="570">statements</text>
+
+      <text x="222" y="548">Extract</text>
+      <text x="222" y="570">activations</text>
+
+      <text x="374" y="548">Trained</text>
+      <text x="374" y="570">probe</text>
+
+      <text x="528" y="548">True / false</text>
+      <text x="528" y="570">prediction</text>
+
+    </g>
+
+    <g stroke="#87967f" fill="none"
+       marker-end="url(#belief-probe-arrow)">
+      <path d="M133 558 H157"/>
+      <path d="M285 558 H309"/>
+      <path d="M437 558 H461"/>
+    </g>
+
+    <rect x="20" y="625" width="560" height="90"
+          rx="6" fill="#f1e7d9" stroke="#bca88e"/>
+
+    <text x="300" y="655"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="23" font-style="italic"
+          fill="#a14a30">
+      Decodable does not mean causally used.
+    </text>
+
+    <text x="300" y="681"
+          text-anchor="middle"
+          font-size="16" fill="#74583e">
+      A probe can extract information without establishing
+    </text>
+
+    <text x="300" y="702"
+          text-anchor="middle"
+          font-size="16" fill="#74583e">
+      whether the model itself relies on that information.
+    </text>
+
+  </svg>
+
+  <figcaption>
+    An external classifier is trained on hidden activations
+    extracted from labelled statements. Its performance
+    on unseen examples provides evidence of decodability,
+    but not necessarily of belief or causal relevance.
+  </figcaption>
+</figure>
+
 
 Marks and Tegmark [2] investigate this idea in their paper, *The Geometry of Truth*, where they find evidence of linear structure associated with the truth or falsehood of factual statements within language model representations.
 
@@ -300,7 +803,271 @@ We could go about this in the following way:
 
 Throughout this experiment, the model's parameters remain unchanged. We are modifying its activations during inference, rather than retraining the model.
 
-![Screenshot 2026-12-01 at 12.24.54 AM.png](What%20does%20it%20mean%20for%20a%20Language%20Model%20to%20Believe%20/Screenshot_2026-12-01_at_12.24.54_AM.png)
+
+<figure class="belief-figure" markdown="0">
+  <div class="belief-figure-label">
+    FIGURE 04 / FROM OBSERVATION TO INTERVENTION
+  </div>
+
+  <svg viewBox="0 0 600 680"
+       xmlns="http://www.w3.org/2000/svg"
+       role="img"
+       aria-label="Hypothetical activation patching experiment">
+
+    <defs>
+      <marker id="belief-patch-arrow"
+              markerWidth="8" markerHeight="8"
+              refX="6" refY="4" orient="auto">
+        <path d="M0 0 L7 4 L0 8"
+              fill="none" stroke="#87967f"/>
+      </marker>
+      <marker id="belief-transfer-arrow"
+              markerWidth="8" markerHeight="8"
+              refX="6" refY="4" orient="auto">
+        <path d="M0 0 L7 4 L0 8"
+              fill="none" stroke="#a14a30"/>
+      </marker>
+    </defs>
+
+    <!-- Baseline runs -->
+
+    <g font-family="Georgia, serif"
+       text-anchor="middle"
+       font-size="23" fill="#213331">
+
+      <text x="145" y="25">Scenario A</text>
+      <text x="455" y="25">Scenario B</text>
+
+    </g>
+
+    <rect x="10" y="42" width="270" height="85"
+          rx="6" fill="#e1e7d8" stroke="#aab79e"/>
+
+    <rect x="320" y="42" width="270" height="85"
+          rx="6" fill="#e9dccb" stroke="#bca88e"/>
+
+    <g text-anchor="middle" font-size="17" fill="#62716a">
+      <text x="145" y="68">Fictional world:</text>
+      <text x="145" y="90">Capital of France</text>
+      <text x="455" y="68">Fictional world:</text>
+      <text x="455" y="90">Capital of France</text>
+    </g>
+
+    <text x="145" y="114"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="23" fill="#536b46">Paris</text>
+
+    <text x="455" y="114"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="23" fill="#a14a30">Lyon</text>
+
+    <g stroke="#87967f" fill="none"
+       marker-end="url(#belief-patch-arrow)">
+      <path d="M145 127 V151"/>
+      <path d="M455 127 V151"/>
+    </g>
+
+    <!-- Internal activations -->
+
+    <g fill="#d6dfcc" stroke="#aab79e">
+      <rect x="10" y="155" width="270" height="83" rx="6"/>
+      <rect x="320" y="155" width="270" height="83" rx="6"/>
+    </g>
+
+    <g font-family="Georgia, serif"
+       font-size="20" text-anchor="middle"
+       fill="#213331">
+
+      <text x="145" y="180">Hidden activations</text>
+      <text x="455" y="180">Hidden activations</text>
+
+    </g>
+
+    <g fill="#718568">
+      <rect x="35" y="193" width="23" height="30"/>
+      <rect x="70" y="193" width="23" height="30" opacity=".5"/>
+      <rect x="105" y="193" width="23" height="30" opacity=".7"/>
+      <rect x="140" y="193" width="23" height="30"/>
+      <rect x="175" y="193" width="23" height="30" opacity=".5"/>
+      <rect x="210" y="193" width="23" height="30" opacity=".8"/>
+
+      <rect x="345" y="193" width="23" height="30"/>
+      <rect x="380" y="193" width="23" height="30" opacity=".5"/>
+      <rect x="415" y="193" width="23" height="30" opacity=".7"/>
+      <rect x="450" y="193" width="23" height="30" fill="#b46045"/>
+      <rect x="485" y="193" width="23" height="30" opacity=".5"/>
+      <rect x="520" y="193" width="23" height="30" opacity=".8"/>
+    </g>
+
+    <g stroke="#87967f" fill="none"
+       marker-end="url(#belief-patch-arrow)">
+      <path d="M145 238 V260"/>
+      <path d="M455 238 V260"/>
+    </g>
+
+    <g fill="#e7eadd" stroke="#b0bca4">
+      <rect x="10" y="264" width="270" height="60" rx="6"/>
+      <rect x="320" y="264" width="270" height="60" rx="6"/>
+    </g>
+
+    <g text-anchor="middle" font-size="16" fill="#62716a">
+      <text x="145" y="284">Baseline response</text>
+      <text x="455" y="284">Baseline response</text>
+    </g>
+
+    <g font-family="Georgia, serif"
+       font-size="23" text-anchor="middle"
+       fill="#213331">
+
+      <text x="145" y="310">Paris</text>
+      <text x="455" y="310">Lyon</text>
+
+    </g>
+
+    <!-- Intervention -->
+
+    <path d="M10 354 H590"
+          stroke="#b4bead" stroke-dasharray="5 4"/>
+
+    <rect x="195" y="340" width="210" height="28"
+          fill="#f7f5ef"/>
+
+    <text x="300" y="359"
+          text-anchor="middle"
+          font-family="monospace"
+          font-size="15" letter-spacing="2"
+          fill="#a14a30">INTERVENTION</text>
+
+    <rect x="10" y="382" width="270" height="65"
+          rx="6" fill="#e1e7d8" stroke="#aab79e"/>
+
+    <text x="145" y="405"
+          text-anchor="middle"
+          font-size="16" fill="#62716a">
+      Original Scenario A
+    </text>
+
+    <text x="145" y="431"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="22" fill="#213331">Capital: Paris</text>
+
+    <rect x="320" y="382" width="270" height="65"
+          rx="6" fill="#e9dccb" stroke="#bca88e"/>
+
+    <text x="455" y="406"
+          text-anchor="middle"
+          font-size="17" fill="#74583e">
+      Saved activation
+    </text>
+
+    <text x="455" y="429"
+          text-anchor="middle"
+          font-size="17" fill="#74583e">
+      from Scenario B
+    </text>
+
+    <path d="M145 447 V472"
+          stroke="#87967f" fill="none"
+          marker-end="url(#belief-patch-arrow)"/>
+
+    <rect x="10" y="476" width="270" height="77"
+          rx="6" fill="#d6dfcc" stroke="#aab79e"/>
+
+    <text x="145" y="500"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="20" fill="#213331">
+      Patched activations
+    </text>
+
+    <g fill="#718568">
+      <rect x="35" y="512" width="23" height="28"/>
+      <rect x="70" y="512" width="23" height="28" opacity=".5"/>
+      <rect x="105" y="512" width="23" height="28" opacity=".7"/>
+      <rect x="140" y="512" width="23" height="28" fill="#b46045"/>
+      <rect x="175" y="512" width="23" height="28" opacity=".5"/>
+      <rect x="210" y="512" width="23" height="28" opacity=".8"/>
+    </g>
+
+    <path d="M455 447 V526 H164"
+          stroke="#a14a30" stroke-width="1.7"
+          stroke-dasharray="5 4"
+          fill="none"
+          marker-end="url(#belief-transfer-arrow)"/>
+
+    <text x="455" y="477"
+          text-anchor="middle"
+          font-size="16" fill="#a14a30">
+      Replace the selected
+    </text>
+
+    <text x="455" y="497"
+          text-anchor="middle"
+          font-size="16" fill="#a14a30">
+      activation
+    </text>
+
+    <path d="M145 553 V575"
+          stroke="#87967f" fill="none"
+          marker-end="url(#belief-patch-arrow)"/>
+
+    <rect x="10" y="579" width="270" height="70"
+          rx="6" fill="#e9dccb" stroke="#bca88e"/>
+
+    <text x="145" y="602"
+          text-anchor="middle"
+          font-size="16" fill="#74583e">
+      Hypothetical response
+    </text>
+
+    <text x="145" y="633"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="29" fill="#a14a30">Lyon?</text>
+
+    <text x="455" y="595"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="23" font-style="italic"
+          fill="#a14a30">
+      What has changed?
+    </text>
+
+    <text x="455" y="622"
+          text-anchor="middle"
+          font-size="17" fill="#62716a">
+      The candidate belief,
+    </text>
+
+    <text x="455" y="644"
+          text-anchor="middle"
+          font-size="17" fill="#62716a">
+      or just the response?
+    </text>
+
+    <text x="300" y="673"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="16" font-style="italic"
+          fill="#62716a">
+      Model parameters remain unchanged throughout.
+    </text>
+
+  </svg>
+
+  <figcaption>
+    A hypothetical activation patching experiment in
+    which selected activations from Scenario B are
+    transferred into a new run of Scenario A.
+    A change in response provides causal evidence
+    about the intervention, but does not by itself
+    establish that a belief has changed.
+  </figcaption>
+</figure>
+
 
 Now, suppose that after patching the activations, the model becomes more likely to answer Lyon instead of Paris, even though the original prompt still says Paris. This would give us evidence that modifying those activations has a causal effect on the model's response.
 
