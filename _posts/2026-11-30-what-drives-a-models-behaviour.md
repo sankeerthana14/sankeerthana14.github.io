@@ -273,6 +273,44 @@ permalink: /writing/what-drives-a-models-behaviour/
 }
 
 
+/* Next article card — base appearance */
+.model-behaviour-post .mb-next-wrapper {
+  margin: 38px 0 15px;
+}
+
+.model-behaviour-post a.mb-next-article {
+  background: #e9ecdf;
+  border-left: 3px solid #9daa90;
+  padding: 25px 28px;
+}
+
+.model-behaviour-post .mb-next-label {
+  display: block;
+  font-family: monospace;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-bottom: 12px;
+}
+
+.model-behaviour-post .mb-next-title {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  font-size: 25px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.model-behaviour-post .mb-next-description {
+  display: block;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+
 /* Clickable next article card */
 
 .model-behaviour-post a.mb-next-article {
@@ -378,7 +416,7 @@ permalink: /writing/what-drives-a-models-behaviour/
     font-size: 18px;
   }
 
-  .model-behaviour-post .mb-next-article {
+  .model-behaviour-post a.mb-next-article {
     padding: 20px;
   }
 
@@ -1234,29 +1272,14 @@ I think this deserves an article of its own, which is what I hope to explore nex
 </p>
 
 
-<a class="mb-next-article"
-   href="{{ '/writing/2026-12-1-what-does-it-mean-for-a-language-model-to-believe-something/' | relative_url }}"
-   markdown="0">
-
-  <span class="mb-next-label">
-    UP NEXT / UNDERSTANDING MODEL BEHAVIOUR — PART II
-  </span>
-
-  <div class="mb-next-title">
-    What Does It Mean for a Language Model to Believe Something?
-  </div>
-
-  <p class="mb-next-description">
-    Exploring the relationship between what language models
-    represent internally, what they report, and what they
-    actually use to guide their behaviour.
-  </p>
-
-  <span class="mb-next-read">
-    Read article →
-  </span>
-
-</a>
+<div class="mb-next-wrapper" markdown="0">
+  <a class="mb-next-article" href="{{ '/writing/what-does-it-mean-for-a-language-model-to-believe-something/' | relative_url }}">
+    <span class="mb-next-label">UP NEXT / UNDERSTANDING MODEL BEHAVIOUR — PART II</span>
+    <span class="mb-next-title">What Does It Mean for a Language Model to Believe Something?</span>
+    <span class="mb-next-description">Exploring the relationship between what language models represent internally, what they report, and what they actually use to guide their behaviour.</span>
+    <span class="mb-next-read">Read article →</span>
+  </a>
+</div>
 
 
 </div>
