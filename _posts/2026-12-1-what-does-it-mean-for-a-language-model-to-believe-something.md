@@ -288,4 +288,20 @@ That is what I hope to explore in my next article!
 
 ---
 
-*Author's note: This article reflects my own research experiences, questions and evolving understanding of the subject. AI tools were used to assist with conceptual clarification, language refinement and the creation of illustrations.*
+
+<p style="
+  color: #62716a;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.8;
+  border-top: 1px solid #d5dad1;
+  padding-top: 20px;
+  margin-top: 30px;
+">
+  Author's note: This article reflects my own
+  research experiences, questions and evolving
+  understanding of the subject. AI tools were used
+  to assist with conceptual clarification, language
+  refinement and the creation of illustrations.
+</p>
+
