@@ -48,11 +48,22 @@ permalink: /writing/
     margin-top: 0;
     margin-bottom: 8px;
 
-    padding: 8px clamp(28px, 5.2vw, 100px) 0;
-
     overflow: hidden;
     overflow: clip;
   }
+
+
+  /* The backdrop is attached to this section,
+     rather than the entire hero. This keeps
+     the caption outside the green area. */
+
+  .research-journal .journal-stage {
+    position: relative;
+    isolation: isolate;
+
+    padding: 8px clamp(28px, 5.2vw, 100px) 18px;
+  }
+
 
   .research-journal .journal-hero-inner {
     position: relative;
@@ -63,20 +74,21 @@ permalink: /writing/
       minmax(0, 1.2fr)
       minmax(0, 1fr);
 
-    grid-template-rows: auto auto;
-
     align-items: center;
 
     column-gap: clamp(30px, 5vw, 80px);
-    row-gap: 0;
 
     max-width: 1500px;
+
     margin: 0 auto;
   }
 
 
   /* =========================================
      ORGANIC SAGE BACKDROP
+
+     Extended lower curve and full stage height
+     to contain the entire description.
      ========================================= */
 
   .research-journal .journal-backdrop {
@@ -86,7 +98,7 @@ permalink: /writing/
     left: 0;
 
     width: 100%;
-    height: calc(100% - 60px);
+    height: 100%;
 
     z-index: -1;
 
@@ -98,13 +110,25 @@ permalink: /writing/
   /* =========================================
      HERO TEXT
      ========================================= */
-  
-  .research-journal .journal-hero-content .journal-eyebrow {
-    position: relative;
-    top: -15px;
 
+  .research-journal .journal-hero-content {
+    position: relative;
+
+    grid-column: 1;
+
+    z-index: 1;
+
+    /* Bottom padding creates breathing room
+       between the description and sage curve. */
+
+    padding: 32px 0 65px;
+  }
+
+
+  .research-journal .journal-eyebrow {
     display: block;
-    color: #a14a30;
+
+    color: var(--journal-accent);
 
     font-family: monospace;
     font-size: 12px;
@@ -115,7 +139,30 @@ permalink: /writing/
     text-transform: uppercase;
 
     margin: 0 0 23px;
-}
+  }
+
+
+  /* Higher positioning for the hero eyebrow */
+
+  .research-journal .journal-hero-content
+  .journal-eyebrow {
+    position: relative;
+
+    top: -15px;
+
+    color: #a14a30;
+
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 0.16em;
+  }
+
+
+  /* =========================================
+     MAIN TITLE
+     ========================================= */
 
   .research-journal .journal-title {
     font-family: Georgia, "Times New Roman", serif;
@@ -131,6 +178,7 @@ permalink: /writing/
     margin: 0 0 26px;
   }
 
+
   .research-journal .journal-title em {
     display: block;
 
@@ -139,9 +187,15 @@ permalink: /writing/
     font-weight: 400;
   }
 
+
   .research-journal .journal-title .brand-dot {
     color: #b46045;
   }
+
+
+  /* =========================================
+     HERO DESCRIPTION
+     ========================================= */
 
   .research-journal .journal-description {
     max-width: 580px;
@@ -150,6 +204,7 @@ permalink: /writing/
 
     font-size: clamp(16px, 1.3vw, 19px);
     font-weight: 400;
+
     line-height: 1.7;
 
     margin: 0;
@@ -164,7 +219,6 @@ permalink: /writing/
     position: relative;
 
     grid-column: 2;
-    grid-row: 1;
 
     align-self: center;
     justify-self: center;
@@ -175,6 +229,7 @@ permalink: /writing/
     margin: 0;
     padding: 0;
   }
+
 
   .research-journal .journal-illustration {
     display: block;
@@ -191,20 +246,36 @@ permalink: /writing/
   /* =========================================
      CAPTION
 
-     Separate grid row ensures the caption
-     sits below the coloured hero backdrop.
+     Independent from the backdrop.
      ========================================= */
+
+  .research-journal .journal-caption-container {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.2fr)
+      minmax(0, 1fr);
+
+    column-gap: clamp(30px, 5vw, 80px);
+
+    padding: 0 clamp(28px, 5.2vw, 100px);
+
+    max-width: 1500px;
+    box-sizing: content-box;
+
+    margin: 0 auto;
+  }
+
 
   .research-journal .journal-caption {
     grid-column: 2;
-    grid-row: 2;
 
     justify-self: center;
 
     width: 100%;
 
     margin: 0;
-    padding: 8px 4px 10px;
+    padding: 4px 4px 10px;
 
     color: #6e7c66;
 
@@ -224,6 +295,7 @@ permalink: /writing/
 
   .research-journal .journal-filters {
     display: flex;
+
     align-items: center;
     flex-wrap: wrap;
 
@@ -235,6 +307,7 @@ permalink: /writing/
     border-bottom: 1px solid var(--journal-line);
   }
 
+
   .research-journal .journal-filter {
     appearance: none;
     -webkit-appearance: none;
@@ -243,6 +316,7 @@ permalink: /writing/
 
     border: 0;
     border-bottom: 2px solid transparent;
+
     border-radius: 0;
 
     box-shadow: none;
@@ -262,9 +336,11 @@ permalink: /writing/
       border-color 0.2s ease;
   }
 
+
   .research-journal .journal-filter:hover {
     color: var(--journal-accent);
   }
+
 
   .research-journal .journal-filter.is-active {
     color: var(--journal-accent);
@@ -273,6 +349,7 @@ permalink: /writing/
 
     border-bottom-color: var(--journal-accent);
   }
+
 
   .research-journal .journal-filter:focus-visible {
     outline: 2px solid var(--journal-accent);
@@ -288,8 +365,10 @@ permalink: /writing/
     margin: 28px 0 55px;
   }
 
+
   .research-journal .journal-archive-heading {
     display: flex;
+
     align-items: center;
     justify-content: space-between;
 
@@ -298,10 +377,12 @@ permalink: /writing/
     margin-bottom: 16px;
   }
 
+
   .research-journal .journal-archive-heading
   .journal-eyebrow {
     margin: 0;
   }
+
 
   .research-journal .journal-count {
     color: #7c8982;
@@ -327,14 +408,17 @@ permalink: /writing/
     border-bottom: 2px solid var(--journal-line-dark);
   }
 
+
   .research-journal .journal-entry
   ~ .journal-entry {
     border-top: 1px solid var(--journal-line);
   }
 
+
   .research-journal .journal-entry.is-first-visible {
     border-top: 0;
   }
+
 
   .research-journal [hidden] {
     display: none !important;
@@ -365,10 +449,13 @@ permalink: /writing/
     transition: background-color 0.2s ease;
   }
 
+
   .research-journal .journal-entry:hover {
     background-color: rgba(217, 222, 205, 0.15);
+
     text-decoration: none;
   }
+
 
   .research-journal .journal-entry-date {
     color: #849087;
@@ -379,9 +466,11 @@ permalink: /writing/
     line-height: 1.5;
   }
 
+
   .research-journal .journal-entry-main {
     min-width: 0;
   }
+
 
   .research-journal .journal-entry-category {
     display: block;
@@ -398,10 +487,12 @@ permalink: /writing/
     margin: 0 0 6px;
   }
 
+
   .research-journal .journal-entry-title {
     color: var(--journal-ink);
 
     font-family: Georgia, "Times New Roman", serif;
+
     font-size: clamp(25px, 2.65vw, 39px);
     font-weight: 400;
 
@@ -413,10 +504,12 @@ permalink: /writing/
     transition: color 0.2s ease;
   }
 
+
   .research-journal .journal-entry:hover
   .journal-entry-title {
     color: var(--journal-accent);
   }
+
 
   .research-journal .journal-entry-description {
     color: var(--journal-muted);
@@ -427,6 +520,7 @@ permalink: /writing/
     margin: 0;
   }
 
+
   .research-journal .journal-entry-arrow {
     color: var(--journal-accent);
 
@@ -435,6 +529,7 @@ permalink: /writing/
 
     transition: transform 0.2s ease;
   }
+
 
   .research-journal .journal-entry:hover
   .journal-entry-arrow {
@@ -453,6 +548,7 @@ permalink: /writing/
     color: var(--journal-muted);
   }
 
+
   .research-journal .journal-empty-glyph {
     color: #9ba88e;
 
@@ -460,6 +556,7 @@ permalink: /writing/
 
     margin-bottom: 14px;
   }
+
 
   .research-journal .journal-empty h2 {
     color: var(--journal-ink);
@@ -470,6 +567,7 @@ permalink: /writing/
 
     margin: 0 0 10px;
   }
+
 
   .research-journal .journal-empty p {
     max-width: 420px;
@@ -504,12 +602,16 @@ permalink: /writing/
 
   @media (max-width: 900px) {
 
-    .research-journal .journal-hero {
-      padding: 8px 30px 0;
+    .research-journal .journal-stage {
+      padding: 8px 30px 18px;
     }
 
     .research-journal .journal-hero-inner {
       column-gap: 22px;
+    }
+
+    .research-journal .journal-hero-content {
+      padding: 30px 0 55px;
     }
 
     .research-journal .journal-title {
@@ -522,6 +624,12 @@ permalink: /writing/
 
     .research-journal .journal-visual {
       max-width: 320px;
+    }
+
+    .research-journal .journal-caption-container {
+      padding: 0 30px;
+
+      column-gap: 22px;
     }
 
     .research-journal .journal-caption {
@@ -551,24 +659,24 @@ permalink: /writing/
   @media (max-width: 640px) {
 
     .research-journal .journal-hero {
-      padding: 10px 25px 0;
-
       margin-top: 0;
       margin-bottom: 5px;
     }
 
+    .research-journal .journal-stage {
+      padding: 10px 25px 22px;
+    }
+
     .research-journal .journal-hero-inner {
       grid-template-columns: 1fr;
-      grid-template-rows: auto auto auto;
 
-      row-gap: 6px;
+      row-gap: 8px;
     }
 
     .research-journal .journal-hero-content {
       grid-column: 1;
-      grid-row: 1;
 
-      padding: 28px 0 8px;
+      padding: 35px 0 12px;
     }
 
     .research-journal .journal-eyebrow {
@@ -577,37 +685,49 @@ permalink: /writing/
       margin-bottom: 18px;
     }
 
+    .research-journal .journal-hero-content
+    .journal-eyebrow {
+      top: -8px;
+
+      font-size: 10px;
+    }
+
     .research-journal .journal-title {
-      font-size: clamp(46px, 10vw, 64px);
+      font-size: clamp(44px, 10vw, 64px);
 
       margin-bottom: 20px;
     }
 
     .research-journal .journal-description {
       font-size: 16px;
+
       line-height: 1.65;
     }
 
     .research-journal .journal-visual {
       grid-column: 1;
-      grid-row: 2;
 
       max-width: 260px;
 
       margin: 8px auto 0;
     }
 
+    .research-journal .journal-caption-container {
+      grid-template-columns: 1fr;
+
+      padding: 0 25px;
+    }
+
     .research-journal .journal-caption {
       grid-column: 1;
-      grid-row: 3;
 
       font-size: 12px;
 
-      padding: 23px 0 10px;
+      padding: 4px 0 10px;
     }
 
     .research-journal .journal-backdrop {
-      height: calc(100% - 15px);
+      height: 100%;
     }
 
     .research-journal .journal-filters {
@@ -690,422 +810,441 @@ permalink: /writing/
   <section class="journal-hero">
 
 
-    <!-- Organic full-width sage backdrop -->
-
-    <svg class="journal-backdrop"
-         viewBox="0 0 1400 440"
-         preserveAspectRatio="none"
-         aria-hidden="true">
-
-      <path
-        d="M-100 112
-           C150 30 270 52 410 104
-           C540 152 650 121 810 78
-           C980 15 1210 28 1500 120
-           L1500 365
-           C1270 430 1110 412 940 390
-           C760 365 610 420 380 425
-           C180 435 30 400 -100 355 Z"
-        fill="#e9e9de"
-      />
-
-      <path
-        d="M850 92
-           C980 0 1190 10 1310 115
-           C1420 210 1330 345 1210 391
-           C1080 440 880 405 820 305
-           C775 235 790 155 850 92 Z"
-        fill="#d9decd"
-      />
-
-    </svg>
-
-
-    <div class="journal-hero-inner">
+    <div class="journal-stage">
 
 
       <!-- ===================================
-           LEFT-HAND TEXT
+           ORGANIC SAGE BACKDROP
+
+           Lower curve extended to cover
+           the full description.
            =================================== -->
 
-      <div class="journal-hero-content">
+      <svg class="journal-backdrop"
+           viewBox="0 0 1400 440"
+           preserveAspectRatio="none"
+           aria-hidden="true">
 
-        <span class="journal-eyebrow">
-          WRITING / A RESEARCH JOURNEY
-        </span>
+        <path
+          d="M-100 82
+             C150 18 270 42 410 94
+             C540 142 650 111 810 68
+             C980 5 1210 18 1500 110
+             L1500 390
+             C1270 428 1110 420 940 408
+             C760 396 610 437 380 438
+             C180 438 30 426 -100 414 Z"
+          fill="#e9e9de"
+        />
 
-        <h1 class="journal-title">
-          My research
-          <em>journal<span class="brand-dot">.</span></em>
-        </h1>
+        <path
+          d="M850 92
+             C980 0 1190 10 1310 115
+             C1420 210 1330 345 1210 391
+             C1080 430 880 405 820 305
+             C775 235 790 155 850 92 Z"
+          fill="#d9decd"
+        />
 
-        <p class="journal-description">
-          A consolidated space for my learnings,
-          reflections and discoveries as I explore
-          how language models work internally,
-          what drives their behaviour, and how
-          we can make them safer.
-        </p>
+      </svg>
+
+
+      <div class="journal-hero-inner">
+
+
+        <!-- =================================
+             LEFT-HAND TEXT
+             ================================= -->
+
+        <div class="journal-hero-content">
+
+          <span class="journal-eyebrow">
+            WRITING / A RESEARCH JOURNEY
+          </span>
+
+          <h1 class="journal-title">
+            My research
+            <em>journal<span class="brand-dot">.</span></em>
+          </h1>
+
+          <p class="journal-description">
+            A consolidated space for my learnings,
+            reflections and discoveries as I explore
+            how language models work internally,
+            what drives their behaviour, and how
+            we can make them safer.
+          </p>
+
+        </div>
+
+
+        <!-- =================================
+             RIGHT-HAND NOTEBOOK ILLUSTRATION
+             ================================= -->
+
+        <figure class="journal-visual"
+                aria-describedby="journal-art-caption">
+
+          <svg class="journal-illustration"
+               viewBox="0 0 378 363"
+               xmlns="http://www.w3.org/2000/svg"
+               role="img"
+               aria-labelledby="journal-art-title">
+
+            <title id="journal-art-title">
+              An open research notebook with handwritten
+              notes, scientific diagrams, a pencil and
+              a botanical branch.
+            </title>
+
+
+            <defs>
+
+              <clipPath id="research-journal-arch">
+
+                <path d="M29 355
+                         V164
+                         A151 151 0 0 1 331 164
+                         V355 Z"/>
+
+              </clipPath>
+
+
+              <linearGradient id="research-journal-paper"
+                              x1="0%" y1="0%"
+                              x2="100%" y2="100%">
+
+                <stop offset="0%"
+                      stop-color="#e5ddc6"/>
+
+                <stop offset="100%"
+                      stop-color="#b9bca4"/>
+
+              </linearGradient>
+
+
+              <linearGradient id="research-journal-pages"
+                              x1="0%" y1="0%"
+                              x2="100%" y2="100%">
+
+                <stop offset="0%"
+                      stop-color="#f7f0dc"/>
+
+                <stop offset="100%"
+                      stop-color="#e9dfc4"/>
+
+              </linearGradient>
+
+
+              <pattern id="research-journal-rules"
+                       width="120"
+                       height="14"
+                       patternUnits="userSpaceOnUse">
+
+                <path d="M0 13 H120"
+                      stroke="#d1c5aa"
+                      stroke-width="0.7"/>
+
+              </pattern>
+
+
+              <g id="research-journal-handwriting">
+
+                <path d="M0 0
+                         q7 -5 13 0
+                         t15 0
+                         t13 -1
+                         t17 1
+                         l12 0"
+                      fill="none"
+                      stroke="#87927a"
+                      stroke-width="1.15"
+                      stroke-linecap="round"/>
+
+                <path d="M2 5 H89"
+                      fill="none"
+                      stroke="#a2aa92"
+                      stroke-width="0.5"
+                      opacity="0.7"/>
+
+              </g>
+
+            </defs>
+
+
+            <!-- Decorative arch outline -->
+
+            <path d="M14 357
+                     V170
+                     A166 166 0 0 1 346 170
+                     V357"
+                  stroke="#aab59e"
+                  stroke-width="1.4"
+                  fill="none"/>
+
+
+            <!-- Arched illustration background -->
+
+            <g clip-path="url(#research-journal-arch)">
+
+              <rect x="29" y="0"
+                    width="302" height="360"
+                    fill="url(#research-journal-paper)"/>
+
+
+              <!-- Soft diagonal sunlight -->
+
+              <path d="M0 124
+                       L350 0
+                       L350 87
+                       L0 235 Z"
+                    fill="#f5ecd4"
+                    opacity="0.43"/>
+
+              <path d="M0 280
+                       L350 150
+                       L350 203
+                       L0 347 Z"
+                    fill="#f5ecd4"
+                    opacity="0.15"/>
+
+
+              <!-- Open notebook -->
+
+              <g transform="rotate(12 180 220)">
+
+
+                <!-- Notebook shadow -->
+
+                <rect x="70" y="85"
+                      width="221" height="261"
+                      rx="6"
+                      fill="#53624f"
+                      opacity="0.35"/>
+
+
+                <!-- Notebook cover -->
+
+                <rect x="65" y="76"
+                      width="221" height="263"
+                      rx="5"
+                      fill="#7e8971"/>
+
+
+                <!-- Page edges -->
+
+                <rect x="65" y="69"
+                      width="221" height="261"
+                      rx="4"
+                      fill="#e5dbc0"/>
+
+
+                <!-- Left and right pages -->
+
+                <path d="M70 74
+                         Q120 66 175 76
+                         Q228 67 281 75
+                         V319
+                         Q230 309 175 321
+                         Q121 309 70 319 Z"
+                      fill="url(#research-journal-pages)"/>
+
+
+                <!-- Centre fold -->
+
+                <path d="M175 77 V321"
+                      stroke="#bdb296"
+                      stroke-width="1.4"
+                      opacity="0.75"/>
+
+
+                <!-- Ruled paper -->
+
+                <rect x="79" y="94"
+                      width="85" height="211"
+                      fill="url(#research-journal-rules)"
+                      opacity="0.8"/>
+
+                <rect x="186" y="94"
+                      width="85" height="211"
+                      fill="url(#research-journal-rules)"
+                      opacity="0.8"/>
+
+
+                <!-- Left-page handwritten notes -->
+
+                <use href="#research-journal-handwriting"
+                     x="81" y="102"/>
+
+                <use href="#research-journal-handwriting"
+                     x="81" y="119"/>
+
+                <use href="#research-journal-handwriting"
+                     x="81" y="136"/>
+
+                <use href="#research-journal-handwriting"
+                     x="81" y="153"/>
+
+                <use href="#research-journal-handwriting"
+                     x="81" y="180"/>
+
+                <use href="#research-journal-handwriting"
+                     x="81" y="197"/>
+
+                <use href="#research-journal-handwriting"
+                     x="81" y="281"/>
+
+                <use href="#research-journal-handwriting"
+                     x="81" y="296"/>
+
+
+                <!-- Scientific diagram -->
+
+                <g stroke="#88977c"
+                   stroke-width="1.3"
+                   fill="#f4edd8">
+
+                  <path d="M100 229
+                           L136 216
+                           L139 259
+                           L100 229"
+                        fill="none"/>
+
+                  <circle cx="100" cy="229" r="7"/>
+                  <circle cx="136" cy="216" r="7"/>
+                  <circle cx="139" cy="259" r="7"/>
+
+                </g>
+
+
+                <!-- Right-page handwritten notes -->
+
+                <use href="#research-journal-handwriting"
+                     x="188" y="104"/>
+
+                <use href="#research-journal-handwriting"
+                     x="188" y="121"/>
+
+                <use href="#research-journal-handwriting"
+                     x="188" y="220"/>
+
+                <use href="#research-journal-handwriting"
+                     x="188" y="237"/>
+
+                <use href="#research-journal-handwriting"
+                     x="188" y="263"/>
+
+                <use href="#research-journal-handwriting"
+                     x="188" y="280"/>
+
+                <use href="#research-journal-handwriting"
+                     x="188" y="297"/>
+
+
+                <!-- Scientific graph -->
+
+                <g stroke="#a27b5e"
+                   stroke-width="1.2"
+                   fill="none">
+
+                  <path d="M190 155 V197 H265"/>
+
+                  <path d="M193 189
+                           Q210 167 225 178
+                           T263 160"/>
+
+                  <path d="M193 178
+                           Q215 172 235 181
+                           T263 171"
+                        opacity="0.5"/>
+
+                </g>
+
+
+                <!-- Bookmark -->
+
+                <rect x="173" y="70"
+                      width="4" height="9"
+                      fill="#ad9a76"/>
+
+              </g>
+
+
+              <!-- Pencil -->
+
+              <g transform="rotate(-23 257 247)">
+
+                <rect x="252" y="158"
+                      width="8" height="165"
+                      rx="1.5"
+                      fill="#52624d"/>
+
+                <rect x="252" y="158"
+                      width="8" height="18"
+                      fill="#ac9872"/>
+
+                <rect x="254" y="178"
+                      width="1.4" height="142"
+                      fill="#8c997e"
+                      opacity="0.65"/>
+
+                <path d="M252 323
+                         L260 323
+                         L256 338 Z"
+                      fill="#b9a37d"/>
+
+                <path d="M254.5 332
+                         L257.5 332
+                         L256 339 Z"
+                      fill="#596451"/>
+
+              </g>
+
+            </g>
+
+
+            <!-- Decorative botanical branch -->
+
+            <g stroke="#7c8c70"
+               stroke-width="1.3"
+               fill="#a1ad92"
+               fill-opacity="0.7">
+
+              <path d="M332 264
+                       Q355 215 353 164"
+                    fill="none"/>
+
+              <path d="M349 204
+                       Q327 193 326 174
+                       Q349 184 349 204 Z"/>
+
+              <path d="M354 180
+                       Q355 158 370 145
+                       Q372 163 354 180 Z"/>
+
+              <path d="M341 239
+                       Q321 230 316 211
+                       Q338 219 341 239 Z"/>
+
+            </g>
+
+          </svg>
+
+        </figure>
+
 
       </div>
 
+    </div>
 
-      <!-- ===================================
-           RIGHT-HAND NOTEBOOK ILLUSTRATION
-           =================================== -->
 
-      <figure class="journal-visual"
-              aria-describedby="journal-art-caption">
+    <!-- =====================================
+         CAPTION
 
-        <svg class="journal-illustration"
-             viewBox="0 0 378 363"
-             xmlns="http://www.w3.org/2000/svg"
-             role="img"
-             aria-labelledby="journal-art-title">
+         Outside the sage-green stage.
+         ===================================== -->
 
-          <title id="journal-art-title">
-            An open research notebook with handwritten
-            notes, scientific diagrams, a pencil and
-            a botanical branch.
-          </title>
-
-
-          <defs>
-
-            <clipPath id="research-journal-arch">
-
-              <path d="M29 355
-                       V164
-                       A151 151 0 0 1 331 164
-                       V355 Z"/>
-
-            </clipPath>
-
-
-            <linearGradient id="research-journal-paper"
-                            x1="0%" y1="0%"
-                            x2="100%" y2="100%">
-
-              <stop offset="0%"
-                    stop-color="#e5ddc6"/>
-
-              <stop offset="100%"
-                    stop-color="#b9bca4"/>
-
-            </linearGradient>
-
-
-            <linearGradient id="research-journal-pages"
-                            x1="0%" y1="0%"
-                            x2="100%" y2="100%">
-
-              <stop offset="0%"
-                    stop-color="#f7f0dc"/>
-
-              <stop offset="100%"
-                    stop-color="#e9dfc4"/>
-
-            </linearGradient>
-
-
-            <pattern id="research-journal-rules"
-                     width="120"
-                     height="14"
-                     patternUnits="userSpaceOnUse">
-
-              <path d="M0 13 H120"
-                    stroke="#d1c5aa"
-                    stroke-width="0.7"/>
-
-            </pattern>
-
-
-            <g id="research-journal-handwriting">
-
-              <path d="M0 0
-                       q7 -5 13 0
-                       t15 0
-                       t13 -1
-                       t17 1
-                       l12 0"
-                    fill="none"
-                    stroke="#87927a"
-                    stroke-width="1.15"
-                    stroke-linecap="round"/>
-
-              <path d="M2 5 H89"
-                    fill="none"
-                    stroke="#a2aa92"
-                    stroke-width="0.5"
-                    opacity="0.7"/>
-
-            </g>
-
-          </defs>
-
-
-          <!-- Decorative arch outline -->
-
-          <path d="M14 357
-                   V170
-                   A166 166 0 0 1 346 170
-                   V357"
-                stroke="#aab59e"
-                stroke-width="1.4"
-                fill="none"/>
-
-
-          <!-- Arched illustration background -->
-
-          <g clip-path="url(#research-journal-arch)">
-
-            <rect x="29" y="0"
-                  width="302" height="360"
-                  fill="url(#research-journal-paper)"/>
-
-
-            <!-- Soft diagonal sunlight -->
-
-            <path d="M0 124
-                     L350 0
-                     L350 87
-                     L0 235 Z"
-                  fill="#f5ecd4"
-                  opacity="0.43"/>
-
-            <path d="M0 280
-                     L350 150
-                     L350 203
-                     L0 347 Z"
-                  fill="#f5ecd4"
-                  opacity="0.15"/>
-
-
-            <!-- Open notebook -->
-
-            <g transform="rotate(12 180 220)">
-
-
-              <!-- Notebook shadow -->
-
-              <rect x="70" y="85"
-                    width="221" height="261"
-                    rx="6"
-                    fill="#53624f"
-                    opacity="0.35"/>
-
-
-              <!-- Notebook cover -->
-
-              <rect x="65" y="76"
-                    width="221" height="263"
-                    rx="5"
-                    fill="#7e8971"/>
-
-
-              <!-- Page edges -->
-
-              <rect x="65" y="69"
-                    width="221" height="261"
-                    rx="4"
-                    fill="#e5dbc0"/>
-
-
-              <!-- Left and right pages -->
-
-              <path d="M70 74
-                       Q120 66 175 76
-                       Q228 67 281 75
-                       V319
-                       Q230 309 175 321
-                       Q121 309 70 319 Z"
-                    fill="url(#research-journal-pages)"/>
-
-
-              <!-- Centre fold -->
-
-              <path d="M175 77 V321"
-                    stroke="#bdb296"
-                    stroke-width="1.4"
-                    opacity="0.75"/>
-
-
-              <!-- Ruled paper -->
-
-              <rect x="79" y="94"
-                    width="85" height="211"
-                    fill="url(#research-journal-rules)"
-                    opacity="0.8"/>
-
-              <rect x="186" y="94"
-                    width="85" height="211"
-                    fill="url(#research-journal-rules)"
-                    opacity="0.8"/>
-
-
-              <!-- Left-page handwritten notes -->
-
-              <use href="#research-journal-handwriting"
-                   x="81" y="102"/>
-
-              <use href="#research-journal-handwriting"
-                   x="81" y="119"/>
-
-              <use href="#research-journal-handwriting"
-                   x="81" y="136"/>
-
-              <use href="#research-journal-handwriting"
-                   x="81" y="153"/>
-
-              <use href="#research-journal-handwriting"
-                   x="81" y="180"/>
-
-              <use href="#research-journal-handwriting"
-                   x="81" y="197"/>
-
-              <use href="#research-journal-handwriting"
-                   x="81" y="281"/>
-
-              <use href="#research-journal-handwriting"
-                   x="81" y="296"/>
-
-
-              <!-- Scientific diagram -->
-
-              <g stroke="#88977c"
-                 stroke-width="1.3"
-                 fill="#f4edd8">
-
-                <path d="M100 229
-                         L136 216
-                         L139 259
-                         L100 229"
-                      fill="none"/>
-
-                <circle cx="100" cy="229" r="7"/>
-                <circle cx="136" cy="216" r="7"/>
-                <circle cx="139" cy="259" r="7"/>
-
-              </g>
-
-
-              <!-- Right-page handwritten notes -->
-
-              <use href="#research-journal-handwriting"
-                   x="188" y="104"/>
-
-              <use href="#research-journal-handwriting"
-                   x="188" y="121"/>
-
-              <use href="#research-journal-handwriting"
-                   x="188" y="220"/>
-
-              <use href="#research-journal-handwriting"
-                   x="188" y="237"/>
-
-              <use href="#research-journal-handwriting"
-                   x="188" y="263"/>
-
-              <use href="#research-journal-handwriting"
-                   x="188" y="280"/>
-
-              <use href="#research-journal-handwriting"
-                   x="188" y="297"/>
-
-
-              <!-- Scientific graph -->
-
-              <g stroke="#a27b5e"
-                 stroke-width="1.2"
-                 fill="none">
-
-                <path d="M190 155 V197 H265"/>
-
-                <path d="M193 189
-                         Q210 167 225 178
-                         T263 160"/>
-
-                <path d="M193 178
-                         Q215 172 235 181
-                         T263 171"
-                      opacity="0.5"/>
-
-              </g>
-
-
-              <!-- Bookmark -->
-
-              <rect x="173" y="70"
-                    width="4" height="9"
-                    fill="#ad9a76"/>
-
-            </g>
-
-
-            <!-- Pencil -->
-
-            <g transform="rotate(-23 257 247)">
-
-              <rect x="252" y="158"
-                    width="8" height="165"
-                    rx="1.5"
-                    fill="#52624d"/>
-
-              <rect x="252" y="158"
-                    width="8" height="18"
-                    fill="#ac9872"/>
-
-              <rect x="254" y="178"
-                    width="1.4" height="142"
-                    fill="#8c997e"
-                    opacity="0.65"/>
-
-              <path d="M252 323
-                       L260 323
-                       L256 338 Z"
-                    fill="#b9a37d"/>
-
-              <path d="M254.5 332
-                       L257.5 332
-                       L256 339 Z"
-                    fill="#596451"/>
-
-            </g>
-
-          </g>
-
-
-          <!-- Decorative botanical branch -->
-
-          <g stroke="#7c8c70"
-             stroke-width="1.3"
-             fill="#a1ad92"
-             fill-opacity="0.7">
-
-            <path d="M332 264
-                     Q355 215 353 164"
-                  fill="none"/>
-
-            <path d="M349 204
-                     Q327 193 326 174
-                     Q349 184 349 204 Z"/>
-
-            <path d="M354 180
-                     Q355 158 370 145
-                     Q372 163 354 180 Z"/>
-
-            <path d="M341 239
-                     Q321 230 316 211
-                     Q338 219 341 239 Z"/>
-
-          </g>
-
-        </svg>
-
-      </figure>
-
-
-      <!-- Caption in separate grid row -->
+    <div class="journal-caption-container">
 
       <p class="journal-caption"
          id="journal-art-caption">
@@ -1113,7 +1252,6 @@ permalink: /writing/
         A journey of curiosity, discovery and growth.
 
       </p>
-
 
     </div>
 
