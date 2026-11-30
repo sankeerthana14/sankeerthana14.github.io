@@ -1235,7 +1235,7 @@ I think this deserves an article of its own, which is what I hope to explore nex
 
 
 <a class="mb-next-article"
-   href="{{ '/writing/what-does-it-mean-for-a-language-model-to-believe-something/' | relative_url }}"
+   href="{{ '/writing/2026-12-1-what-does-it-mean-for-a-language-model-to-believe-something/' | relative_url }}"
    markdown="0">
 
   <span class="mb-next-label">
