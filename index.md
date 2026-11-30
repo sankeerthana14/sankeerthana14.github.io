@@ -1,15 +1,1051 @@
 ---
-layout: home
+layout: default
 title: Home
 permalink: /
-hero_kicker: "PhD researcher · AI safety & reliability"
-hero_line_one: "When should an AI"
-hero_line_two: "trust its own answer?"
-hero_description: "I study how language models represent evidence and their own behaviour, how to recognise safety-relevant signals, and how to intervene before unreliable answers lead to harm."
+description: "Research, writing and reflections on AI safety, interpretability and model behaviour."
 ---
 
-I'm **Sankeerthana**, a PhD student in Computer Science at **Nanyang Technological University (NTU), Singapore**. I'm interested in understanding how language models work, especially how they represent information about their own behaviour and how we can make AI systems more reliable.
+<style>
 
-My research sits at the intersection of **AI safety, interpretability, and reliable machine learning**. I work on evidence-aware medical LLMs, trustworthy retrieval-augmented systems, and robust learning, while exploring model introspection and monitoring of safety-relevant internal states.
+/* =========================================
+   ABOUT ME — DARK EDITORIAL SECTION
+   ========================================= */
 
-This is also a space for things I'm reading, questions I'm asking, and ideas I'm still figuring out.
+.personal-about {
+  --about-background: #1b3031;
+  --about-heading: #f4f1e8;
+  --about-text: #c5d0ca;
+  --about-accent: #d9b89b;
+  --about-border: #526963;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: var(--about-background);
+  color: var(--about-text);
+
+  margin: 20px 0 35px;
+  padding: clamp(32px, 4.5vw, 65px);
+}
+
+
+/* Decorative background circles */
+
+.personal-about::before {
+  content: "";
+  position: absolute;
+
+  top: -260px;
+  right: -180px;
+
+  width: 560px;
+  height: 560px;
+
+  border-radius: 50%;
+  background: #27413f;
+
+  opacity: 0.5;
+  z-index: -1;
+
+  pointer-events: none;
+}
+
+.personal-about::after {
+  content: "";
+  position: absolute;
+
+  top: -220px;
+  right: -140px;
+
+  width: 480px;
+  height: 480px;
+
+  border: 1px solid #49635c;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 50px rgba(73, 99, 92, 0.09),
+    0 0 0 100px rgba(73, 99, 92, 0.05);
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+
+/* Section label */
+
+.personal-about .about-eyebrow {
+  display: block;
+
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+
+  letter-spacing: 0.12em;
+  color: var(--about-accent);
+
+  margin: 0 0 18px;
+}
+
+.personal-about .about-rule {
+  display: block;
+
+  width: 35px;
+  height: 1px;
+
+  background: var(--about-accent);
+
+  margin-bottom: 26px;
+}
+
+
+/* Two-column layout */
+
+.personal-about .about-personal-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: clamp(35px, 5vw, 85px);
+}
+
+.personal-about .about-copy {
+  min-width: 0;
+}
+
+
+/* About Me heading */
+
+.personal-about .about-title {
+  font-family: var(--serif);
+
+  font-size: clamp(43px, 4.8vw, 68px);
+  font-weight: 400;
+
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+
+  color: var(--about-heading);
+
+  margin: 0 0 28px;
+}
+
+.personal-about .about-title em {
+  color: var(--about-accent);
+
+  font-weight: 400;
+  font-style: italic;
+}
+
+
+/* Personal introduction */
+
+.personal-about .about-body {
+  display: block;
+
+  font-size: 16px;
+  line-height: 1.85;
+
+  color: var(--about-text);
+}
+
+.personal-about .about-body p {
+  margin: 0 0 19px;
+}
+
+.personal-about .about-body p:last-child {
+  margin-bottom: 0;
+}
+
+.personal-about .about-body strong {
+  color: var(--about-heading);
+  font-weight: 600;
+}
+
+
+/* =========================================
+   CIRCULAR PROFILE PHOTOGRAPH
+   ========================================= */
+
+.personal-about .about-portrait {
+  position: relative;
+
+  width: 100%;
+  max-width: 370px;
+
+  margin: 0 auto;
+  padding: 15px;
+
+  box-sizing: border-box;
+  text-align: center;
+}
+
+
+/* Outer circular frame */
+
+.personal-about .portrait-outer {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  padding: 10px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #91a48f;
+  border-radius: 50%;
+}
+
+
+/* Inner circular frame */
+
+.personal-about .portrait-inner {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 5px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #607c70;
+  border-radius: 50%;
+}
+
+
+/* Circular image crop */
+
+.personal-about .portrait-crop {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: #304946;
+}
+
+
+/*
+   Crop settings tailored to the supplied photo.
+
+   Width: controls zoom.
+   Left: controls horizontal position.
+   Top: controls vertical position.
+
+   The original photograph remains unchanged.
+*/
+
+.personal-about .portrait-crop img {
+  position: absolute;
+
+  display: block;
+
+  width: 185%;
+  max-width: none;
+
+  height: auto;
+
+  left: -57%;
+  top: -114%;
+
+  margin: 0;
+  border: 0;
+}
+
+
+/* Portrait caption */
+
+.personal-about .portrait-caption {
+  font-family: var(--serif);
+
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+
+  line-height: 1.5;
+  color: #c1cebd;
+
+  margin: 20px 0 0;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   CURRENT RESEARCH INTERESTS
+   ========================================= */
+
+.personal-about .about-interests {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 16px 25px;
+
+  margin-top: 35px;
+  padding-top: 25px;
+
+  border-top: 1px solid var(--about-border);
+}
+
+.personal-about .about-interests-label {
+  font-family: var(--mono);
+
+  font-size: 11px;
+  letter-spacing: 0.08em;
+
+  color: #aebeb4;
+
+  text-transform: uppercase;
+}
+
+.personal-about .about-interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.personal-about .about-interest-tags span {
+  display: inline-block;
+
+  color: #d6e1d6;
+
+  background: #304946;
+
+  border: 1px solid #48635b;
+
+  padding: 7px 12px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* =========================================
+   RESEARCH JOURNAL PREVIEW
+   ========================================= */
+
+.writing-preview .journal-preview-title {
+  font-family: var(--serif);
+
+  font-size: clamp(45px, 5vw, 68px);
+  font-weight: 400;
+
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+
+  margin: 12px 0 20px;
+}
+
+.writing-preview .journal-preview-title em {
+  color: var(--accent-deep);
+  font-weight: 400;
+}
+
+.writing-preview .journal-preview-description {
+  max-width: 540px;
+  line-height: 1.8;
+}
+
+.writing-preview .journal-preview-categories {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px 18px;
+
+  margin: 22px 0 28px;
+
+  font-family: var(--mono);
+  font-size: 11px;
+
+  color: #65756c;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 950px) {
+
+  .personal-about {
+    padding: 35px;
+  }
+
+  .personal-about .about-personal-grid {
+    gap: 30px;
+  }
+
+  .personal-about .about-portrait {
+    max-width: 290px;
+    padding: 8px;
+  }
+
+  .personal-about .about-title {
+    font-size: 46px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .personal-about {
+    padding: 28px 24px;
+    margin: 15px 0 20px;
+  }
+
+  .personal-about .about-personal-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .personal-about .about-title {
+    font-size: 43px;
+    margin-bottom: 23px;
+  }
+
+  .personal-about .about-body {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .personal-about .about-portrait {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .personal-about .portrait-caption {
+    font-size: 14px;
+    margin-top: 14px;
+  }
+
+  .personal-about .about-interests {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 13px;
+
+    margin-top: 26px;
+    padding-top: 20px;
+  }
+
+  .personal-about .about-interest-tags {
+    gap: 7px;
+  }
+
+  .personal-about .about-interest-tags span {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+
+  .writing-preview .journal-preview-title {
+    font-size: 44px;
+  }
+
+  .writing-preview .journal-preview-categories {
+    font-size: 10px;
+    gap: 8px 14px;
+  }
+
+}
+
+</style>
+
+
+<div class="homepage-content" markdown="0">
+
+
+<!-- =======================================
+     MAIN HERO
+     ======================================= -->
+
+<section class="hero" aria-labelledby="hero-title">
+
+  <div class="hero-copy">
+
+    <p class="hero-kicker">
+
+      <span class="pulse"></span>
+
+      PhD researcher · AI safety &amp; reliability
+
+    </p>
+
+    <h1 id="hero-title">
+
+      <span>When should an AI</span>
+
+      <em>trust its own answer?</em>
+
+    </h1>
+
+    <p class="hero-description">
+
+      I study how language models represent evidence
+      and their own behaviour, how to recognise
+      safety-relevant signals, and how to intervene
+      before unreliable answers lead to harm.
+
+    </p>
+
+    <div class="hero-actions">
+
+      <a class="primary-link" href="#research">
+
+        Explore my research <span>↗</span>
+
+      </a>
+
+      <a class="quiet-link"
+         href="{{ '/writing/' | relative_url }}">
+
+        Read my writing ↗
+
+      </a>
+
+    </div>
+
+    <div class="hero-meta">
+
+      <span>Based in Singapore</span>
+
+      <span class="meta-divider"></span>
+
+      <span>PhD · NTU</span>
+
+    </div>
+
+  </div>
+
+
+  <!-- Research illustration -->
+
+  <aside class="hero-aside">
+
+    <div class="aside-index">
+
+      <span>RESEARCH NOTES</span>
+
+      <span>001—003</span>
+
+    </div>
+
+    <div class="orbit-art" aria-hidden="true">
+
+      <div class="orbit orbit-one"></div>
+
+      <div class="orbit orbit-two"></div>
+
+      <div class="orbit orbit-three"></div>
+
+      <span class="orbit-center">?</span>
+
+      <span class="orbit-tick tick-one"></span>
+
+      <span class="orbit-tick tick-two"></span>
+
+      <span class="orbit-tick tick-three"></span>
+
+      <span class="orbit-label label-one">
+        SIGNALS
+      </span>
+
+      <span class="orbit-label label-two">
+        EVIDENCE
+      </span>
+
+      <span class="orbit-label label-three">
+        CONTROL
+      </span>
+
+    </div>
+
+    <div class="aside-caption">
+
+      <span class="caption-glyph">↘</span>
+
+      <p>
+
+        Understand the signal.<br>
+
+        Question the evidence.<br>
+
+        Change the behaviour.
+
+      </p>
+
+    </div>
+
+  </aside>
+
+</section>
+
+
+<!-- =======================================
+     ABOUT ME / 01
+     Dark background and personal photograph
+     ======================================= -->
+
+<section class="personal-about" id="about">
+
+  <span class="about-eyebrow">
+
+    ABOUT ME / 01
+
+  </span>
+
+  <span class="about-rule"></span>
+
+
+  <div class="about-personal-grid">
+
+
+    <!-- LEFT: PERSONAL INTRODUCTION -->
+
+    <div class="about-copy">
+
+      <h2 class="about-title">
+
+        A little about <em>me.</em>
+
+      </h2>
+
+      <div class="about-body">
+
+        <p>
+
+          I'm <strong>Sankeerthana</strong>,
+          a PhD student in Computer Science at
+          <strong>Nanyang Technological University
+          (NTU), Singapore.</strong>
+
+        </p>
+
+        <p>
+
+          I'm particularly curious about what happens
+          inside language models, what drives their
+          behaviour, and how a better understanding
+          of their internal workings could help us
+          build safer and more reliable AI systems.
+
+        </p>
+
+        <p>
+
+          My research lies at the intersection of
+          <strong>AI safety, interpretability and
+          reliable machine learning.</strong>
+          Through my PhD, I've been exploring
+          evidence-aware language models, trustworthy
+          retrieval-augmented systems, and the
+          relationship between internal representations
+          and model behaviour.
+
+        </p>
+
+        <p>
+
+          I wanted this website to be a space where
+          I could bring together my research, document
+          the things I'm learning, explore questions
+          that intrigue me, and reflect on my growth
+          as a researcher.
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT: CIRCULAR PERSONAL PHOTOGRAPH -->
+
+    <figure class="about-portrait">
+
+      <div class="portrait-outer">
+
+        <div class="portrait-inner">
+
+          <div class="portrait-crop">
+
+            <img
+              src="{{ '/assets/images/profile.png' | relative_url }}"
+              alt="Sankeerthana standing in a garden"
+              loading="lazy"
+              decoding="async"
+            >
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <figcaption class="portrait-caption">
+
+        Always curious. Always learning.
+
+      </figcaption>
+
+    </figure>
+
+  </div>
+
+
+  <!-- CURRENT RESEARCH INTERESTS -->
+
+  <div class="about-interests">
+
+    <span class="about-interests-label">
+
+      Current interests
+
+    </span>
+
+    <div class="about-interest-tags">
+
+      <span>AI Safety</span>
+
+      <span>Interpretability</span>
+
+      <span>Model Introspection</span>
+
+      <span>Trustworthy LLMs</span>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =======================================
+     SELECTED RESEARCH / 02
+     ======================================= -->
+
+<section class="section research-section"
+         id="research">
+
+  <div class="section-heading">
+
+    <div>
+
+      <span class="eyebrow">
+
+        SELECTED RESEARCH / 02
+
+      </span>
+
+      <h2>My research.</h2>
+
+    </div>
+
+    <p>
+
+      My PhD research focuses on understanding and
+      improving the reliability of AI systems,
+      from evidence-aware language models to
+      trustworthy medical AI.
+
+    </p>
+
+  </div>
+
+
+  <!-- Automatically loads research projects -->
+
+  <div class="research-grid">
+
+    {% for project in site.data.research %}
+
+    <article class="research-card">
+
+      <div class="project-top">
+
+        <span class="project-index">
+
+          {{ project.number }} / {{ project.short_title }}
+
+        </span>
+
+        <span class="project-status">
+
+          {{ project.status }}
+
+        </span>
+
+      </div>
+
+      <div class="project-content">
+
+        <p class="project-category">
+
+          {{ project.category }}
+
+        </p>
+
+        <h3>{{ project.title }}</h3>
+
+        <p>{{ project.summary }}</p>
+
+      </div>
+
+      <div class="project-bottom">
+
+        <div class="tags">
+
+          {% for tag in project.tags %}
+
+            <span>{{ tag }}</span>
+
+          {% endfor %}
+
+        </div>
+
+        {% if project.links %}
+
+        <div class="card-links">
+
+          {% for link in project.links %}
+
+          <a href="{{ link.url }}"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            {{ link.label }} ↗
+
+          </a>
+
+          {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+      </div>
+
+    </article>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+
+<!-- =======================================
+     INDEPENDENT EXPLORATIONS / 03
+
+     The previous Throughline section
+     has been removed.
+     ======================================= -->
+
+<section class="section explorations-section"
+         id="explorations">
+
+  <div class="section-heading">
+
+    <div>
+
+      <span class="eyebrow">
+
+        INDEPENDENT EXPLORATIONS / 03
+
+      </span>
+
+      <h2>Exploring my curiosity.</h2>
+
+    </div>
+
+    <p>
+
+      Smaller studies, emerging research directions,
+      and experiments outside my primary thesis work.
+
+    </p>
+
+  </div>
+
+
+  <!-- Automatically loads independent projects -->
+
+  <div class="exploration-list">
+
+    {% for item in site.data.explorations %}
+
+    <article class="exploration-item">
+
+      <span class="exploration-number">
+
+        {{ item.number }}
+
+      </span>
+
+      <div class="exploration-copy">
+
+        <div class="exploration-title-row">
+
+          <h3>{{ item.title }}</h3>
+
+          <span class="exploration-status">
+
+            {{ item.status }}
+
+          </span>
+
+        </div>
+
+        <p>{{ item.summary }}</p>
+
+        <div class="tags">
+
+          {% for tag in item.tags %}
+
+            <span>{{ tag }}</span>
+
+          {% endfor %}
+
+        </div>
+
+      </div>
+
+    </article>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+
+<!-- =======================================
+     RESEARCH JOURNAL / 04
+     ======================================= -->
+
+<section class="writing-preview" id="journal">
+
+  <div>
+
+    <span class="eyebrow">
+
+      RESEARCH JOURNAL / 04
+
+    </span>
+
+    <h2 class="journal-preview-title">
+
+      My research<br>
+
+      <em>journal<span class="brand-dot">.</span></em>
+
+    </h2>
+
+    <p class="journal-preview-description">
+
+      A consolidated space for my learnings,
+      reflections and discoveries as I explore
+      how language models work internally,
+      what drives their behaviour, and how
+      we can make them safer.
+
+    </p>
+
+    <div class="journal-preview-categories">
+
+      <span>Concept Explainers</span>
+
+      <span>Paper Reflections</span>
+
+      <span>Learning to Research</span>
+
+    </div>
+
+    <a class="primary-link"
+       href="{{ '/writing/' | relative_url }}">
+
+      Explore my journal <span>↗</span>
+
+    </a>
+
+  </div>
+
+
+  <!-- Latest articles: automatically updated -->
+
+  <div class="writing-sample">
+
+    <span class="writing-sample-label">
+
+      LATEST ARTICLES
+
+    </span>
+
+    {% if site.posts.size > 0 %}
+
+      {% for post in site.posts limit:2 %}
+
+      <a class="sample-post"
+         href="{{ post.url | relative_url }}">
+
+        <span>
+
+          {{ post.date | date: '%d %b %Y' }}
+
+        </span>
+
+        <strong>{{ post.title }}</strong>
+
+        <span>↗</span>
+
+      </a>
+
+      {% endfor %}
+
+    {% else %}
+
+      <div class="empty-notebook">
+
+        <span class="notebook-asterisk">✳</span>
+
+        <p>
+
+          A journey of curiosity,<br>
+
+          discovery and growth.
+
+        </p>
+
+        <small>First articles forthcoming</small>
+
+      </div>
+
+    {% endif %}
+
+  </div>
+
+</section>
+
+
+<!-- The contact footer is automatically
+     generated by _layouts/default.html. -->
+
+
+</div>
