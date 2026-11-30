@@ -3,6 +3,7 @@ layout: post
 title: "What Drives a Model’s Behaviour?"
 description: "Making sense of objectives, incentives, preferences and the different factors that influence how language models behave."
 date: 2026-11-30
+author: Sankeerthana Satini
 category: concept-explainers
 series: "Understanding Model Behaviour — Part I"
 read_time: 6
