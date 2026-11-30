@@ -246,19 +246,23 @@ description: "Research, writing and reflections on AI safety, interpretability a
 */
 
 .personal-about .portrait-crop img {
-  position: absolute;
-  inset: 0;
+  position: static;
   display: block;
+
   width: 100%;
   height: 100%;
-  max-width: none;
+  max-width: 100%;
+
   object-fit: cover;
   object-position: center;
+
+  transform: none;
   border-radius: 50%;
+
   margin: 0;
+  padding: 0;
   border: 0;
 }
-
 
 /* Portrait caption */
 
