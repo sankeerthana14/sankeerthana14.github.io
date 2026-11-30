@@ -730,7 +730,7 @@ html {
             <img
               src="{{ '/assets/images/profile.png' | relative_url }}"
               alt="Sankeerthana standing in a garden"
-              loading="lazy"
+              loading="eager"
               decoding="async"
             >
 
