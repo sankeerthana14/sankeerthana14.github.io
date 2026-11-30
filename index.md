@@ -728,11 +728,10 @@ html {
           <div class="portrait-crop">
 
             <img
-              src="{{ '/assets/images/profile.png' | relative_url }}"
-              alt="Sankeerthana standing in a garden"
-              loading="eager"
-              decoding="async"
-            >
+              src="/assets/images/profile-portrait.jpg"
+               alt="Portrait of Sankeerthana"
+               loading="eager"
+               >
 
           </div>
 
