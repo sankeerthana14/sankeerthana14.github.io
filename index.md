@@ -465,6 +465,47 @@ description: "Research, writing and reflections on AI safety, interpretability a
   }
 
 }
+   
+/* Full-width About Me section */
+
+html {
+  overflow-x: clip;
+}
+
+.personal-about {
+  width: 100vw;
+  max-width: none;
+  box-sizing: border-box;
+
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+
+  padding: 65px max(6vw, calc((100vw - 1250px) / 2));
+}
+
+
+/* Justify the About Me paragraphs */
+
+.personal-about .about-body p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 700px) {
+
+  .personal-about {
+    padding: 35px 25px;
+  }
+
+  .personal-about .about-body p {
+    text-align: justify;
+  }
+
+}
 
 </style>
 
