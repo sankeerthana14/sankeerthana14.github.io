@@ -247,17 +247,14 @@ description: "Research, writing and reflections on AI safety, interpretability a
 
 .personal-about .portrait-crop img {
   position: absolute;
-
+  inset: 0;
   display: block;
-
-  width: 185%;
+  width: 100%;
+  height: 100%;
   max-width: none;
-
-  height: auto;
-
-  left: -57%;
-  top: -114%;
-
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
   margin: 0;
   border: 0;
 }
