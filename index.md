@@ -256,8 +256,8 @@ description: "Research, writing and reflections on AI safety, interpretability a
   object-fit: cover;
   object-position: center;
 
-  transform: scale(1.25);
-  transform-origin: 50% 35%;
+  transform: translateX(-3%) scale(1.25);
+  transform-origin: 50% 35%;   
 
   border-radius: 50%;
 
