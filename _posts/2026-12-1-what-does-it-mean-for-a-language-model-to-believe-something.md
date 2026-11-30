@@ -1,18 +1,13 @@
-# What does it mean for a Language Model to Believe something?
-
-Author: Sankeerthana Satini
-Date Published: December 1, 2026
-Type: Concept Explainer
-status: Done
-
-# What Does It Mean for a Language Model to Believe Something?
-
-*Exploring the difference between what a model represents, what it tells us, and what it actually uses.*
-
-**Concept Explainer · Understanding Model Behaviour — Part II**
-
-1 December 2026 · 8 min read
-
+---
+layout: post
+title: "What Does It Mean for a Language Model to Believe Something?"
+description: "Exploring the difference between what a model represents, what it tells us, and what it actually uses."
+date: 2026-12-01
+author: Sankeerthana Satini
+category: concept-explainers
+series: "Understanding Model Behaviour — Part II"
+read_time: 8
+permalink: /writing/what-does-it-mean-for-a-language-model-to-believe-something/
 ---
 
 While writing my previous article, [What Drives a Model’s Behaviour?](https://sankeerthana14.github.io/writing/what-drives-a-models-behaviour/), I found myself spending considerably more time trying to understand one particular concept — belief.
