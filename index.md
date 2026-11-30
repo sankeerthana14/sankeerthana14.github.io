@@ -510,6 +510,185 @@ html {
 
 }
 
+/* =========================================
+   DARK SECTIONS — SHARED STYLING
+   ========================================= */
+
+.explorations-section,
+.site-footer {
+  --dark-background: #1b3031;
+  --dark-heading: #f4f1e8;
+  --dark-text: #c5d0ca;
+  --dark-accent: #d9b89b;
+  --dark-border: #526963;
+
+  background: var(--dark-background);
+  color: var(--dark-text);
+
+  /* Extend background to both screen edges
+     without moving the content */
+
+  box-shadow: 0 0 0 100vmax #1b3031;
+  clip-path: inset(0 -100vmax);
+}
+
+
+/* =========================================
+   INDEPENDENT EXPLORATIONS
+   ========================================= */
+
+.explorations-section {
+  padding-top: 65px;
+  padding-bottom: 65px;
+
+  border-top: 0;
+}
+
+
+/* Section heading */
+
+.explorations-section .eyebrow {
+  color: var(--dark-accent);
+}
+
+.explorations-section .section-heading h2 {
+  color: var(--dark-heading);
+}
+
+.explorations-section .section-heading > p {
+  color: var(--dark-text);
+}
+
+
+/* Individual research explorations */
+
+.explorations-section .exploration-list {
+  border-top: 1px solid var(--dark-border);
+}
+
+.explorations-section .exploration-item {
+  border-bottom: 1px solid var(--dark-border);
+}
+
+.explorations-section .exploration-number {
+  color: var(--dark-accent);
+}
+
+.explorations-section .exploration-title-row h3 {
+  color: var(--dark-heading);
+}
+
+.explorations-section .exploration-status {
+  color: #aebeb4;
+}
+
+.explorations-section .exploration-copy > p {
+  color: var(--dark-text);
+}
+
+
+/* Research topic tags */
+
+.explorations-section .tags span {
+  background: #304946;
+  color: #d6e1d6;
+
+  border: 1px solid #48635b;
+
+  padding: 7px 10px;
+}
+
+
+/* =========================================
+   LET'S CONNECT — DARK FOOTER
+   ========================================= */
+
+.site-footer {
+  border-top: 0;
+}
+
+.site-footer .eyebrow {
+  color: var(--dark-accent);
+}
+
+
+/* Contact heading */
+
+.site-footer .footer-upper h2 {
+  color: var(--dark-heading);
+}
+
+.site-footer .footer-upper h2 em {
+  color: var(--dark-accent) !important;
+}
+
+.site-footer .footer-upper p {
+  color: var(--dark-text);
+}
+
+
+/* GitHub and LinkedIn links */
+
+.site-footer .contact-links a {
+  color: var(--dark-heading);
+
+  border-bottom: 1px solid var(--dark-border);
+
+  transition: color 0.2s ease;
+}
+
+.site-footer .contact-links a span {
+  color: var(--dark-accent);
+}
+
+.site-footer .contact-links a:hover {
+  color: var(--dark-accent);
+}
+
+
+/* Copyright and bottom navigation */
+
+.site-footer .footer-lower {
+  border-top: 1px solid var(--dark-border);
+
+  color: #aebeb4;
+}
+
+.site-footer .footer-lower a {
+  color: #c5d0ca;
+}
+
+.site-footer .footer-lower a:hover {
+  color: var(--dark-accent);
+}
+
+
+/* Keyboard navigation */
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--dark-accent);
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .explorations-section {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .site-footer .footer-upper {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+}
+
 </style>
 
 
