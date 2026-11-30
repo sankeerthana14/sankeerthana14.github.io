@@ -272,38 +272,58 @@ permalink: /writing/what-drives-a-models-behaviour/
   margin-top: 30px;
 }
 
-/* Next article preview */
 
-.model-behaviour-post .mb-next-article {
-  margin: 38px 0 15px;
-  background: #e9ecdf;
-  border-left: 3px solid #9daa90;
-  padding: 25px 28px;
+/* Clickable next article card */
+
+.model-behaviour-post a.mb-next-article {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
-.model-behaviour-post .mb-next-label {
-  display: block;
-  font-family: monospace;
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  margin-bottom: 12px;
+.model-behaviour-post a.mb-next-article:hover {
+  background-color: #dfe5d5;
+  border-left-color: #a14a30;
+  text-decoration: none;
 }
 
 .model-behaviour-post .mb-next-title {
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--ink);
-  font-size: 25px;
-  line-height: 1.4;
-  margin-bottom: 10px;
+  transition: color 0.25s ease;
 }
 
-.model-behaviour-post .mb-next-description {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--muted);
-  margin: 0;
+.model-behaviour-post a.mb-next-article:hover
+.mb-next-title {
+  color: #a14a30;
+}
+
+.model-behaviour-post .mb-next-read {
+  display: block;
+  margin-top: 20px;
+
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #a14a30;
+
+  transition: transform 0.25s ease;
+}
+
+.model-behaviour-post a.mb-next-article:hover
+.mb-next-read {
+  transform: translateX(5px);
+}
+
+.model-behaviour-post a.mb-next-article:focus-visible {
+  outline: 2px solid #a14a30;
+  outline-offset: 4px;
 }
 
 /* Mobile responsiveness */
@@ -1213,7 +1233,10 @@ I think this deserves an article of its own, which is what I hope to explore nex
   refinement and the creation of illustrations.
 </p>
 
-<aside class="mb-next-article" markdown="0">
+
+<a class="mb-next-article"
+   href="{{ '/writing/what-does-it-mean-for-a-language-model-to-believe-something/' | relative_url }}"
+   markdown="0">
 
   <span class="mb-next-label">
     UP NEXT / UNDERSTANDING MODEL BEHAVIOUR — PART II
@@ -1229,6 +1252,11 @@ I think this deserves an article of its own, which is what I hope to explore nex
     actually use to guide their behaviour.
   </p>
 
-</aside>
+  <span class="mb-next-read">
+    Read article →
+  </span>
+
+</a>
+
 
 </div>
