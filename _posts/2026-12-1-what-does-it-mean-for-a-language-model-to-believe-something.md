@@ -10,6 +10,118 @@ read_time: 8
 permalink: /writing/what-does-it-mean-for-a-language-model-to-believe-something/
 ---
 
+<style>
+
+/* =========================================
+   ARTICLE TABLE STYLING
+   Consistent with Part I
+   ========================================= */
+
+.article-body table {
+  width: 100%;
+
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  margin: 28px 0;
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+
+  color: #213331;
+  background: transparent;
+
+  border-top: 2px solid #64736c;
+  border-bottom: 2px solid #64736c;
+}
+
+
+/* Table headers */
+
+.article-body table th {
+  text-align: left;
+  vertical-align: top;
+
+  font-weight: 600;
+  color: #213331;
+
+  background: #e5e9dd;
+
+  padding: 14px 16px;
+
+  border: 0;
+  border-bottom: 1px solid #aab79e;
+}
+
+
+/* Table cells */
+
+.article-body table td {
+  text-align: left;
+  vertical-align: top;
+
+  padding: 14px 16px;
+
+  border: 0;
+  border-bottom: 1px solid #d5dad1;
+
+  overflow-wrap: break-word;
+}
+
+
+/* Subtle alternating row colours */
+
+.article-body table tbody tr:nth-child(even) {
+  background: rgba(225, 231, 216, 0.2);
+}
+
+
+/* Darker bottom border without duplication */
+
+.article-body table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+
+/* Bold text inside tables */
+
+.article-body table strong {
+  font-weight: 600;
+  color: #213331;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 640px) {
+
+  .article-body table {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    font-size: 13px;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .article-body table th,
+  .article-body table td {
+    padding: 12px;
+
+    min-width: 110px;
+  }
+
+}
+
+</style>
+
 While writing my previous article, [What Drives a Model’s Behaviour?](https://sankeerthana14.github.io/writing/what-drives-a-models-behaviour/), I found myself spending considerably more time trying to understand one particular concept — belief.
 
 Initially, I thought of a model's belief as information that was represented somewhere within its internal activations. But the more I thought about it, the more questions I had.
