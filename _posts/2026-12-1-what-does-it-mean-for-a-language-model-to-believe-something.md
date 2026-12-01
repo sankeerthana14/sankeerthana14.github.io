@@ -162,7 +162,54 @@ permalink: /writing/what-does-it-mean-for-a-language-model-to-believe-something/
     padding: 12px;
   }
 }
+/* Match typography with the first article */
 
+.article-body {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #213331;
+}
+
+.article-body p {
+  margin: 0 0 1.25em;
+}
+
+.article-body h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 3vw, 34px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  margin: 45px 0 22px;
+}
+
+.article-body h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 2.5vw, 27px);
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 35px 0 18px;
+}
+
+.article-body li {
+  font-size: 17px;
+  line-height: 1.85;
+  margin-bottom: 10px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 640px) {
+  .article-body,
+  .article-body li {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .article-body h2 {
+    margin-top: 35px;
+  }
+}
 </style>
 
 While writing my previous article, [What Drives a Model’s Behaviour?](https://sankeerthana14.github.io/writing/what-drives-a-models-behaviour/), I found myself spending considerably more time trying to understand one particular concept — belief.
