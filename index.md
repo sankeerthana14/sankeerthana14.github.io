@@ -847,20 +847,6 @@ html {
 
       </a>
 
-    </div>
-
-    <div class="hero-meta">
-
-      <span>Based in Singapore</span>
-
-      <span class="meta-divider"></span>
-
-      <span>PhD · NTU</span>
-
-    </div>
-
-  </div>
-
 
   <!-- Research illustration -->
 
