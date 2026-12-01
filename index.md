@@ -794,6 +794,50 @@ html {
     padding-top: 25px;
   }
 }
+/* Full-height homepage hero */
+
+@media (min-width: 701px) {
+
+  .hero {
+    position: relative;
+    box-sizing: border-box;
+
+    min-height: calc(100vh - 80px);
+    min-height: calc(100svh - 80px);
+
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .hero-copy {
+    align-self: start;
+  }
+
+  .hero-aside.hero-network {
+    align-self: stretch;
+
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    margin-top: -30px;
+    margin-bottom: -30px;
+
+    padding: 0;
+  }
+
+  .hero-network img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+  }
+
+}
 </style>
 
 
