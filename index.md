@@ -781,8 +781,19 @@ html {
   }
 
 }
+/* Reduce spacing above the homepage hero */
 
+.hero {
+  padding-top: 30px;
+}
 
+/* Mobile responsiveness */
+
+@media (max-width: 700px) {
+  .hero {
+    padding-top: 25px;
+  }
+}
 </style>
 
 
