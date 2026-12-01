@@ -740,12 +740,14 @@ html {
   }
   .hero-copy { grid-column: 1; grid-row: 1; align-self: start; }
   .hero-aside.hero-network {
-    grid-column: 2;
-    grid-row: 1;
-    height: auto;
-    margin-top: -80px;
-    margin-bottom: -30px;
-  }
+  grid-column: 2;
+  grid-row: 1;
+
+  height: auto;
+
+  margin-top: -115px;
+  margin-bottom: -30px;
+}
 }
 @media (max-width: 700px) {
   .hero { padding-top: 25px; }
