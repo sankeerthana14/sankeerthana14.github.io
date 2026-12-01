@@ -11,36 +11,104 @@ layout: default
 
   <header class="article-header">
 
+    <!-- Article category -->
+
     <span class="eyebrow">
+
       FIELD NOTE
-      {% if page.category %}
-        / {{ page.category | upcase }}
-      {% endif %}
+
+      {% assign raw_category = page.category | default: page.categories.first | default: "" %}
+      {% assign category_key = raw_category | slugify %}
+
+      {% case category_key %}
+
+        {% when 'paper-reflection', 'paper-reflections' %}
+          / PAPER REFLECTION
+
+        {% when 'concept-explainer', 'concept-explainers' %}
+          / CONCEPT EXPLAINER
+
+        {% when 'learning-to-research', 'research-skills', 'research-craft' %}
+          / LEARNING TO RESEARCH
+
+        {% else %}
+          {% if raw_category != "" %}
+            / {{ raw_category | replace: "-", " " | upcase }}
+          {% endif %}
+
+      {% endcase %}
+
     </span>
+
+
+    <!-- Article title -->
 
     <h1>{{ page.title }}</h1>
 
+
+    <!-- Original paper information -->
+
+    {% if page.paper_authors or page.paper_published or page.paper_url %}
+
+      <div class="paper-metadata">
+
+        <span class="paper-metadata-label">
+          ABOUT THE ORIGINAL PAPER
+        </span>
+
+        {% if page.paper_authors %}
+          <p>
+            <strong>Authors:</strong>
+            {{ page.paper_authors | join: ", " }}
+          </p>
+        {% endif %}
+
+        {% if page.paper_published %}
+          <p>
+            <strong>Published:</strong>
+            {{ page.paper_published | date: "%d %B %Y" }}
+          </p>
+        {% endif %}
+
+        {% if page.paper_url %}
+          <a href="{{ page.paper_url }}"
+             target="_blank"
+             rel="noopener noreferrer">
+            Read the original paper ↗
+          </a>
+        {% endif %}
+
+      </div>
+
+    {% endif %}
+
+
+    <!-- Article author, date and reading time -->
+
     <div class="article-byline">
 
-  <span class="article-author">
-    Written by
-    <strong>
-      {{ page.author | default: "Sankeerthana Satini" }}
-    </strong>
-  </span>
+      <span class="article-author">
+        Written by
+        <strong>
+          {{ page.author | default: "Sankeerthana Satini" }}
+        </strong>
+      </span>
 
-  <span class="byline-separator">·</span>
+      <span class="byline-separator">·</span>
 
-  <time datetime="{{ page.date | date: '%Y-%m-%d' }}">
-    {{ page.date | date: '%d %B %Y' }}
-  </time>
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">
+        {{ page.date | date: '%d %B %Y' }}
+      </time>
 
-  {% if page.read_time %}
-    <span class="byline-separator">·</span>
-    <span>{{ page.read_time }} min read</span>
-  {% endif %}
+      {% if page.read_time %}
+        <span class="byline-separator">·</span>
+        <span>{{ page.read_time }} min read</span>
+      {% endif %}
 
-</div>
+    </div>
+
+
+    <!-- Article description -->
 
     {% if page.description %}
       <p>{{ page.description }}</p>
@@ -48,9 +116,15 @@ layout: default
 
   </header>
 
+
+  <!-- Article body -->
+
   <div class="article-body">
     {{ content }}
   </div>
+
+
+  <!-- Return to writing -->
 
   <a class="article-back article-bottom-back"
      href="{{ '/writing/' | relative_url }}">
