@@ -1,20 +1,22 @@
-# Language Models Encode the Contextual Truth of Propositions
+---
+layout: post
+title: "Language Models Encode the Contextual Truth of Propositions"
+author: "Sankeerthana Satini"
+date: 2026-12-01
+category: paper-reflections
+read_time: 7
 
-Author: Rupak Sarkar, Pritika Ramu, Rachel Rudinger
-Date Published: August 4, 2026
-Type: Paper Reflections
-status: In progress
+paper_authors:
+  - "Rupak Sarkar"
+  - "Pritika Ramu"
+  - "Rachel Rudinger"
 
-# Paper Reflection: Language Models Encode the Contextual Truth of Propositions
+paper_published: 2026-08-04
+paper_url: "https://arxiv.org/abs/2608.03035"
 
-*Exploring the gap between what a language model represents internally and how it ultimately behaves.*
+description: "A reflection on contextual truth representations, their causal influence on model behaviour, and the research questions that emerged while reading this paper."
 
-**Paper Reflection · 1 December 2026 · 7 min read**
-
-**Paper:** [Language Models Encode the Contextual Truth of Propositions](https://arxiv.org/abs/2608.03035)
-
-**Authors:** Rupak Sarkar, Pritika Ramu and Rachel Rudinger (2026)
-
+permalink: /writing/language-models-encode-the-contextual-truth-of-propositions/
 ---
 
 ## Why I Picked Up This Paper
