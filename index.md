@@ -713,18 +713,17 @@ html {
 
     <h1 id="hero-title">
 
-      <span>When should an AI</span>
+      <span>How do Internal Representations</span>
 
-      <em>trust its own answer?</em>
+      <em>translate into Model Behaviour?</em>
 
     </h1>
 
     <p class="hero-description">
 
-      I study how language models represent evidence
-      and their own behaviour, how to recognise
-      safety-relevant signals, and how to intervene
-      before unreliable answers lead to harm.
+      I'm interested in uncovering the mechanisms that drive language model behaviour, 
+      establishing meaningful connections between internal representations and observable responses, 
+      and using these insights to improve model safety.
 
     </p>
 
