@@ -18,6 +18,196 @@ description: "A reflection on contextual truth representations, their causal inf
 
 permalink: /writing/language-models-encode-the-contextual-truth-of-propositions/
 ---
+<style>
+
+/* =========================================
+   PAPER REFLECTION TYPOGRAPHY
+   Consistent with Concept Explainers
+   ========================================= */
+
+.article-body {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #213331;
+}
+
+.article-body p {
+  margin: 0 0 1.25em;
+}
+
+
+/* Section headings */
+
+.article-body h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 3vw, 34px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: #213331;
+  margin: 45px 0 22px;
+}
+
+.article-body h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 2.5vw, 27px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: #213331;
+  margin: 35px 0 18px;
+}
+
+
+/* Lists */
+
+.article-body li {
+  font-size: 17px;
+  line-height: 1.85;
+  margin-bottom: 10px;
+}
+
+.article-body strong {
+  font-weight: 600;
+}
+
+
+/* Questions and reflections */
+
+.article-body blockquote {
+  background: #e9ecdf;
+  border: 0;
+  border-left: 3px solid #a14a30;
+
+  padding: 23px 26px;
+  margin: 28px 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(19px, 2.3vw, 23px);
+  font-style: italic;
+  line-height: 1.6;
+  color: #213331;
+}
+
+.article-body blockquote p {
+  margin: 0;
+}
+
+
+/* Tables */
+
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0;
+
+  font-size: 14px;
+  line-height: 1.65;
+  color: #213331;
+
+  border-top: 2px solid #64736c;
+  border-bottom: 2px solid #64736c;
+}
+
+.article-body table th {
+  text-align: left;
+  vertical-align: top;
+  font-weight: 600;
+
+  background: #e5e9dd;
+  padding: 14px 16px;
+
+  border: 0;
+  border-bottom: 1px solid #aab79e;
+}
+
+.article-body table td {
+  text-align: left;
+  vertical-align: top;
+
+  padding: 14px 16px;
+
+  border: 0;
+  border-bottom: 1px solid #d5dad1;
+}
+
+.article-body table tbody tr:nth-child(even) {
+  background: rgba(225, 231, 216, 0.2);
+}
+
+.article-body table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+
+/* Section dividers */
+
+.article-body hr {
+  border: 0;
+  border-top: 1px solid #d5dad1;
+  margin: 42px 0;
+}
+
+
+/* Figure captions */
+
+.article-body figcaption {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.65;
+  color: #62716a;
+  text-align: center;
+}
+
+
+/* Author's note */
+
+.article-body .reflection-author-note {
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.8;
+  color: #62716a;
+
+  border-top: 1px solid #d5dad1;
+  padding-top: 20px;
+  margin-top: 30px;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 640px) {
+
+  .article-body,
+  .article-body li {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .article-body h2 {
+    margin-top: 35px;
+  }
+
+  .article-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 13px;
+  }
+
+  .article-body table th,
+  .article-body table td {
+    padding: 12px;
+    min-width: 110px;
+  }
+
+  .article-body blockquote {
+    padding: 18px 20px;
+  }
+
+}
+
+</style>
 
 ## Why I Picked Up This Paper
 
