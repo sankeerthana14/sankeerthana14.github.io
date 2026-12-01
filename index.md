@@ -688,6 +688,100 @@ html {
   }
 
 }
+   
+/* =========================================
+   ABSTRACT NEURAL NETWORK HERO ARTWORK
+   ========================================= */
+
+.hero-aside.hero-network {
+  position: relative;
+  isolation: isolate;
+
+  align-self: stretch;
+  display: block;
+
+  width: 100%;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  overflow: hidden;
+}
+
+
+/* Remove previous decorative elements */
+
+.hero-aside.hero-network::before,
+.hero-aside.hero-network::after {
+  display: none;
+  content: none;
+}
+
+
+/* Full-height illustration */
+
+.hero-network img {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+
+  object-fit: cover;
+  object-position: center;
+
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+
+/* Subtle fade into the website background */
+
+.hero-network {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 95%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 95%,
+    transparent 100%
+  );
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 700px) {
+
+  .hero-aside.hero-network {
+    aspect-ratio: 4 / 3;
+    max-height: 380px;
+    margin-top: 10px;
+  }
+
+  .hero-network img {
+    object-fit: contain;
+  }
+
+}
+
 
 </style>
 
@@ -759,63 +853,16 @@ html {
 
   <!-- Research illustration -->
 
-  <aside class="hero-aside">
+ 
+<aside class="hero-aside hero-network">
 
-    <div class="aside-index">
+  <img
+    src="{{ '/assets/images/neural-network.png' | relative_url }}"
+    alt="Abstract artwork of interconnected neural pathways"
+    loading="eager"
+  >
 
-      <span>RESEARCH NOTES</span>
-
-      <span>001—003</span>
-
-    </div>
-
-    <div class="orbit-art" aria-hidden="true">
-
-      <div class="orbit orbit-one"></div>
-
-      <div class="orbit orbit-two"></div>
-
-      <div class="orbit orbit-three"></div>
-
-      <span class="orbit-center">?</span>
-
-      <span class="orbit-tick tick-one"></span>
-
-      <span class="orbit-tick tick-two"></span>
-
-      <span class="orbit-tick tick-three"></span>
-
-      <span class="orbit-label label-one">
-        SIGNALS
-      </span>
-
-      <span class="orbit-label label-two">
-        EVIDENCE
-      </span>
-
-      <span class="orbit-label label-three">
-        CONTROL
-      </span>
-
-    </div>
-
-    <div class="aside-caption">
-
-      <span class="caption-glyph">↘</span>
-
-      <p>
-
-        Understand the signal.<br>
-
-        Question the evidence.<br>
-
-        Change the behaviour.
-
-      </p>
-
-    </div>
-
-  </aside>
+</aside>
 
 </section>
 
