@@ -22,15 +22,25 @@ layout: default
 
     <div class="article-byline">
 
-      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">
-        {{ page.date | date: '%d %B %Y' }}
-      </time>
+  <span class="article-author">
+    Written by
+    <strong>
+      {{ page.author | default: "Sankeerthana Satini" }}
+    </strong>
+  </span>
 
-      {% if page.read_time %}
-        <span>· {{ page.read_time }} min read</span>
-      {% endif %}
+  <span class="byline-separator">·</span>
 
-    </div>
+  <time datetime="{{ page.date | date: '%Y-%m-%d' }}">
+    {{ page.date | date: '%d %B %Y' }}
+  </time>
+
+  {% if page.read_time %}
+    <span class="byline-separator">·</span>
+    <span>{{ page.read_time }} min read</span>
+  {% endif %}
+
+</div>
 
     {% if page.description %}
       <p>{{ page.description }}</p>
