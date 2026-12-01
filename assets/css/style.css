@@ -1555,3 +1555,50 @@ img { max-width: 100%; }
   }
 
 }
+/* Single-line article byline */
+
+.article-header .article-byline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+
+  gap: 8px;
+  margin: 24px 0;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  text-transform: none;
+  letter-spacing: normal;
+  color: #62716a;
+}
+
+.article-header .article-author {
+  display: inline;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  color: #62716a;
+}
+
+.article-header .article-author strong {
+  font-weight: 600;
+  color: #213331;
+}
+
+.article-header .byline-separator {
+  color: #91a48f;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 700px) {
+  .article-header .article-byline {
+    font-size: 12px;
+    gap: 6px;
+  }
+}
