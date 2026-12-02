@@ -761,6 +761,48 @@ html {
   }
   .hero-network img { object-fit: contain; }
 }
+   /* Minimal CV link beneath profile photograph */
+
+.personal-about .about-cv {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.personal-about .about-cv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding-bottom: 3px;
+
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.5;
+
+  color: #d9b89b;
+  text-decoration: none;
+
+  border-bottom: 1px solid rgba(217, 184, 155, 0.45);
+
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.personal-about .about-cv-arrow {
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.personal-about .about-cv-link:hover {
+  color: #f4f1e8;
+  border-bottom-color: #f4f1e8;
+}
+
+.personal-about .about-cv-link:hover .about-cv-arrow {
+  transform: translate(2px, -2px);
+}
 </style>
 
 
