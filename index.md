@@ -803,6 +803,21 @@ html {
 .personal-about .about-cv-link:hover .about-cv-arrow {
   transform: translate(2px, -2px);
 }
+   /* Swap caption and CV link colours */
+
+.personal-about .portrait-caption {
+  color: #d9b89b;
+}
+
+.personal-about .about-cv-link {
+  color: #c1cebd;
+  border-bottom-color: rgba(193, 206, 189, 0.45);
+}
+
+.personal-about .about-cv-link:hover {
+  color: #f4f1e8;
+  border-bottom-color: #f4f1e8;
+}
 </style>
 
 
