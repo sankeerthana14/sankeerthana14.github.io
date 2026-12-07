@@ -1275,6 +1275,7 @@ html {
 </section>
 
 
+
 <!-- =======================================
      SELECTED RESEARCH / 02
      ======================================= -->
@@ -1287,9 +1288,7 @@ html {
     <div>
 
       <span class="eyebrow">
-
         SELECTED RESEARCH / 02
-
       </span>
 
       <h2>My research.</h2>
@@ -1298,19 +1297,92 @@ html {
 
     <p>
 
-      My PhD research focuses on understanding and
+      My research focuses on understanding and
       improving the reliability of AI systems,
       from evidence-aware language models to
-      trustworthy medical AI.
+      safer and more trustworthy model behaviour.
 
     </p>
 
   </div>
 
 
-  <!-- Automatically loads research projects -->
+  <!-- RESEARCH CAROUSEL NAVIGATION -->
 
-  <div class="research-grid">
+  <div class="research-carousel-toolbar">
+
+    <span class="research-carousel-label">
+
+      Explore selected projects
+
+    </span>
+
+    <div class="research-carousel-controls">
+
+      <button
+        type="button"
+        class="research-scroll-button"
+        id="research-scroll-prev"
+        aria-label="Previous research project"
+        aria-controls="research-carousel"
+        disabled>
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="19"
+             height="19"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+          <path d="M19 12H5"/>
+          <path d="m12 19-7-7 7-7"/>
+
+        </svg>
+
+      </button>
+
+
+      <button
+        type="button"
+        class="research-scroll-button"
+        id="research-scroll-next"
+        aria-label="Next research project"
+        aria-controls="research-carousel">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="19"
+             height="19"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+          <path d="M5 12h14"/>
+          <path d="m12 5 7 7-7 7"/>
+
+        </svg>
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- HORIZONTALLY SCROLLABLE RESEARCH PROJECTS -->
+
+  <div class="research-grid"
+       id="research-carousel"
+       role="region"
+       aria-label="Selected research projects"
+       tabindex="0">
 
     {% for project in site.data.research %}
 
@@ -1332,6 +1404,7 @@ html {
 
       </div>
 
+
       <div class="project-content">
 
         <p class="project-category">
@@ -1346,6 +1419,7 @@ html {
 
       </div>
 
+
       <div class="project-bottom">
 
         <div class="tags">
@@ -1358,17 +1432,27 @@ html {
 
         </div>
 
+
+        <!-- INDIVIDUAL PROJECT PAGE -->
+
         {% assign project_slug = project.short_title | slugify %}
-         {% assign project_path = '/research/' | append: project_slug | append: '/' %}
-         
-         <a class="research-card-link"
-            href="{{ project_path | relative_url }}"
-            aria-label="View {{ project.short_title }} research project">
-         
-           <span>View project</span>
-           <span class="research-card-arrow" aria-hidden="true">↗</span>
-         
-         </a>
+
+        {% assign project_path = '/research/' | append: project_slug | append: '/' %}
+
+        <a class="research-card-link"
+           href="{{ project_path | relative_url }}"
+           aria-label="View {{ project.short_title }} research project">
+
+          <span>View project</span>
+
+          <span class="research-card-arrow"
+                aria-hidden="true">↗</span>
+
+        </a>
+
+
+        <!-- OPTIONAL ADDITIONAL LINKS -->
+
         {% if project.links %}
 
         <div class="card-links">
@@ -1399,6 +1483,119 @@ html {
 
 </section>
 
+
+<!-- =======================================
+     RESEARCH CAROUSEL FUNCTIONALITY
+     ======================================= -->
+
+<script>
+(function () {
+
+  const carousel = document.getElementById(
+    'research-carousel'
+  );
+
+  const previous = document.getElementById(
+    'research-scroll-prev'
+  );
+
+  const next = document.getElementById(
+    'research-scroll-next'
+  );
+
+  if (!carousel || !previous || !next) return;
+
+
+  function getScrollDistance() {
+
+    const card = carousel.querySelector(
+      '.research-card'
+    );
+
+    if (!card) {
+      return carousel.clientWidth;
+    }
+
+    const styles = window.getComputedStyle(carousel);
+
+    const gap = parseFloat(styles.columnGap) || 18;
+
+    return card.getBoundingClientRect().width + gap;
+
+  }
+
+
+  function updateButtons() {
+
+    const maxScroll =
+      carousel.scrollWidth - carousel.clientWidth;
+
+    previous.disabled =
+      carousel.scrollLeft <= 2;
+
+    next.disabled =
+      carousel.scrollLeft >= maxScroll - 2;
+
+  }
+
+
+  function scrollCarousel(direction) {
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    carousel.scrollBy({
+
+      left: direction * getScrollDistance(),
+
+      behavior: reduceMotion ? 'auto' : 'smooth'
+
+    });
+
+  }
+
+
+  previous.addEventListener('click', function () {
+
+    scrollCarousel(-1);
+
+  });
+
+
+  next.addEventListener('click', function () {
+
+    scrollCarousel(1);
+
+  });
+
+
+  carousel.addEventListener(
+    'scroll',
+    updateButtons,
+    { passive: true }
+  );
+
+
+  window.addEventListener(
+    'resize',
+    updateButtons
+  );
+
+
+  if ('ResizeObserver' in window) {
+
+    const observer = new ResizeObserver(updateButtons);
+
+    observer.observe(carousel);
+
+  }
+
+
+  updateButtons();
+
+})();
+</script>
 
 <!-- =======================================
      INDEPENDENT EXPLORATIONS / 03
