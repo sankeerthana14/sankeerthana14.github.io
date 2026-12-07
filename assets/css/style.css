@@ -1698,3 +1698,76 @@ img { max-width: 100%; }
   }
 
 }
+/* =========================================
+   CLICKABLE RESEARCH CARDS
+   ========================================= */
+
+.research-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.research-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 24px;
+  padding-top: 17px;
+
+  border-top: 1px solid var(--line);
+
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+
+  color: var(--accent-deep);
+  text-decoration: none;
+}
+
+/* Extend the link across the entire card */
+
+.research-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.research-card-arrow {
+  font-size: 19px;
+  transition: transform 0.2s ease;
+}
+
+.research-card:hover .research-card-arrow {
+  transform: translate(3px, -3px);
+}
+
+.research-card:hover {
+  border-color: var(--accent-deep);
+}
+
+/* Preserve any additional external links */
+
+.research-card .card-links a {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keyboard accessibility */
+
+.research-card:focus-within {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-card,
+  .research-card-arrow {
+    transition: none;
+  }
+
+  .research-card:hover {
+    transform: none;
+  }
+}
