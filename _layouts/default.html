@@ -35,27 +35,35 @@
           Sankeerthana<span class="brand-dot">.</span>
         </span>
       </a>
+      
+  <nav class="site-nav" aria-label="Main navigation">
+  
+    <a href="{{ '/' | relative_url }}"
+       {% if page.url == '/' %}aria-current="page"{% endif %}>
+      Home
+    </a>
+  
+    <a href="{{ '/' | relative_url }}#research"
+       {% if page.url contains '/research/' %}aria-current="page"{% endif %}>
+      Research
+    </a>
+  
+    <a href="{{ '/writing/' | relative_url }}"
+       {% if page.url contains '/writing/' %}aria-current="page"{% endif %}>
+      Writing
+    </a>
+  
+    {% if site.cv_url != '' and site.cv_url %}
+    <a href="{{ site.cv_url | relative_url }}"
+       target="_blank"
+       rel="noopener noreferrer">
+      CV ↗
+    </a>
+    {% endif %}
+  
+  </nav>
 
-      <nav class="site-nav" aria-label="Main navigation">
 
-        <a href="{{ '/' | relative_url }}"
-           {% if page.url == '/' %}aria-current="page"{% endif %}>
-          Home
-        </a>
-
-        <a href="{{ '/writing/' | relative_url }}"
-           {% if page.url contains '/writing/' %}aria-current="page"{% endif %}>
-          Writing
-        </a>
-
-        {% if site.cv_url != '' and site.cv_url %}
-        <a href="{{ site.cv_url | relative_url }}"
-           target="_blank" rel="noopener noreferrer">
-          CV ↗
-        </a>
-        {% endif %}
-
-      </nav>
 
     </header>
 
