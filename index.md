@@ -1141,6 +1141,17 @@ html {
 
         </div>
 
+        {% assign project_slug = project.short_title | slugify %}
+         {% assign project_path = '/research/' | append: project_slug | append: '/' %}
+         
+         <a class="research-card-link"
+            href="{{ project_path | relative_url }}"
+            aria-label="View {{ project.short_title }} research project">
+         
+           <span>View project</span>
+           <span class="research-card-arrow" aria-hidden="true">↗</span>
+         
+         </a>
         {% if project.links %}
 
         <div class="card-links">
