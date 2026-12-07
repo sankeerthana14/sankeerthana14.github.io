@@ -1,0 +1,198 @@
+---
+layout: default
+---
+
+<style>
+.research-detail {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 50px 0 80px;
+}
+
+.research-back {
+  display: inline-block;
+  margin-bottom: 45px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent-deep);
+}
+
+.research-back:hover {
+  text-decoration: underline;
+}
+
+.research-detail-header {
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 40px;
+}
+
+.research-detail-title {
+  font-family: var(--serif);
+  font-size: clamp(60px, 8vw, 100px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin: 15px 0;
+  color: var(--ink);
+}
+
+.research-detail-subtitle {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 15px 0 25px;
+}
+
+.research-question {
+  background: #1b3031;
+  color: #f4f1e8;
+  padding: clamp(25px, 4vw, 45px);
+  margin-bottom: 45px;
+}
+
+.research-question-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #d9b89b;
+}
+
+.research-question p {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 35px);
+  line-height: 1.4;
+  margin: 15px 0 0;
+}
+
+.research-detail-body {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.research-detail-body h2 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 45px 0 20px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.research-detail-body h3 {
+  color: var(--ink);
+  margin-top: 30px;
+}
+
+.research-detail-body p {
+  margin-bottom: 20px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.research-detail-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 30px auto;
+}
+
+.research-detail-body a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+}
+
+.research-detail-body figcaption {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.research-disclaimer {
+  margin-top: 50px;
+  padding: 18px 20px;
+  border-left: 2px solid var(--accent-deep);
+  background: var(--paper-alt);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .research-detail {
+    padding: 30px 0 50px;
+  }
+
+  .research-detail-body h2 {
+    font-size: 27px;
+  }
+}
+</style>
+
+<article class="research-detail">
+
+  <a class="research-back"
+     href="{{ '/' | relative_url }}#research">
+    ← Back to research
+  </a>
+
+  <header class="research-detail-header">
+
+    <span class="eyebrow">
+      SELECTED RESEARCH / {{ page.number }}
+    </span>
+
+    <h1 class="research-detail-title">
+      {{ page.title }}<span class="brand-dot">.</span>
+    </h1>
+
+    <p class="research-detail-subtitle">
+      {{ page.subtitle }}
+    </p>
+
+    <div class="tags">
+
+      {% for tag in page.tags %}
+        <span>{{ tag }}</span>
+      {% endfor %}
+
+      {% if page.status %}
+        <span>{{ page.status }}</span>
+      {% endif %}
+
+    </div>
+
+  </header>
+
+  {% if page.question %}
+
+  <div class="research-question">
+
+    <span class="research-question-label">
+      THE CENTRAL RESEARCH QUESTION
+    </span>
+
+    <p>{{ page.question }}</p>
+
+  </div>
+
+  {% endif %}
+
+  <div class="research-detail-body">
+
+    {{ content }}
+
+  </div>
+
+  {% if page.disclaimer %}
+
+  <aside class="research-disclaimer">
+    {{ page.disclaimer }}
+  </aside>
+
+  {% endif %}
+
+</article>
