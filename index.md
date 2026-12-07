@@ -818,6 +818,223 @@ html {
   color: #f4f1e8;
   border-bottom-color: #f4f1e8;
 }
+
+/* =========================================
+   HORIZONTALLY SCROLLABLE RESEARCH CARDS
+   ========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+#research {
+  scroll-margin-top: 40px;
+  min-width: 0;
+}
+
+
+/* Research carousel navigation */
+
+.research-carousel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 28px 0 12px;
+}
+
+.research-carousel-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.research-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.research-scroll-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 43px;
+  height: 43px;
+
+  padding: 0;
+
+  background: transparent;
+  border: 1px solid var(--line);
+
+  color: var(--accent-deep);
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.research-scroll-button:hover:not(:disabled) {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--white);
+}
+
+.research-scroll-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.research-scroll-button:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+
+/* Horizontal scrolling container */
+
+#research .research-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+
+  gap: 18px;
+
+  width: 100%;
+  max-width: 100%;
+
+  box-sizing: border-box;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+
+  overscroll-behavior-x: contain;
+
+  padding: 6px 4px 20px;
+  margin-top: 0;
+
+  scrollbar-width: thin;
+  scrollbar-color: #a1b0a4 transparent;
+}
+
+
+/* Individual research cards */
+
+#research .research-grid > .research-card {
+  flex: 0 0 39%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  scroll-snap-align: start;
+
+  display: flex;
+  flex-direction: column;
+
+  position: relative;
+}
+
+/* Override old responsive grid behaviour */
+
+#research .research-grid > .research-card:last-child {
+  grid-column: auto;
+}
+
+
+/* Keep all project links aligned at the bottom */
+
+#research .project-bottom {
+  margin-top: auto;
+}
+
+
+/* Horizontal scrollbar */
+
+#research .research-grid::-webkit-scrollbar {
+  height: 5px;
+}
+
+#research .research-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#research .research-grid::-webkit-scrollbar-thumb {
+  background: #a1b0a4;
+  border-radius: 5px;
+}
+
+#research .research-grid::-webkit-scrollbar-thumb:hover {
+  background: #718b7e;
+}
+
+
+/* Tablet layout */
+
+@media (max-width: 1000px) {
+
+  #research .research-grid > .research-card {
+    flex-basis: 48%;
+  }
+
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+  #research {
+    scroll-margin-top: 20px;
+  }
+
+  #research .research-grid {
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+
+  #research .research-grid > .research-card {
+    flex-basis: 86%;
+  }
+
+  .research-carousel-toolbar {
+    margin-top: 20px;
+  }
+
+  .research-carousel-label {
+    font-size: 10px;
+  }
+
+  .research-scroll-button {
+    width: 37px;
+    height: 37px;
+  }
+
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html,
+  #research .research-grid {
+    scroll-behavior: auto;
+  }
+
+  .research-scroll-button {
+    transition: none;
+  }
+
+}
 </style>
 
 
