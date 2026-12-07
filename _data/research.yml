@@ -1,4 +1,4 @@
-# Main PhD research projects
+# Selected research projects
 
 - number: "01"
   short_title: "BRIDGE"
@@ -23,12 +23,13 @@
     - "Evidence states"
 
 - number: "03"
-  short_title: "FLEXA"
-  category: "Robust medical AI"
-  status: "PhD research"
-  title: "Robust and explainable federated medical imaging"
-  summary: "Research on federated medical image segmentation, combining consensus optimisation and perturbation consistency to improve segmentation and explanation stability."
+  short_title: "APART RESEARCH"
+  category: "LLM safety & interpretability"
+  status: "Independent research"
+  title: "Understanding jailbreak brittleness across language models"
+  summary: "Investigating whether jailbreak susceptibility across language models reflects capability limitations, alignment brittleness, or both. Originally developed during an Apart Research hackathon and subsequently extended through independent research."
   tags:
-    - "Federated learning"
-    - "Medical imaging"
-    - "Robustness"
+    - "AI safety"
+    - "Jailbreaks"
+    - "Activation probes"
+    - "Model behaviour"
