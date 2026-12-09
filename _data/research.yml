@@ -1,0 +1,35 @@
+# Selected research projects
+
+- number: "01"
+  short_title: "BRIDGE"
+  category: "Medical LLM safety"
+  status: "Revision submitted"
+  title: "Helping medical LLMs recognise insufficient evidence"
+  summary: "A detection-guided approach that probes for evidence insufficiency and selectively applies safer response interventions when a model may otherwise answer without adequate support."
+  tags:
+    - "Linear probes"
+    - "Evidence insufficiency"
+    - "Safety interventions"
+
+- number: "02"
+  short_title: "PROVE-RAG"
+  category: "Trustworthy agentic RAG"
+  status: "Manuscript in revision"
+  title: "Deciding whether to answer, retrieve, or verify"
+  summary: "A provenance-aware evidence-state framework for agentic retrieval. It distinguishes sufficient, insufficient, contradicted, and superseded evidence to guide what an agent should do next."
+  tags:
+    - "Provenance"
+    - "Agentic RAG"
+    - "Evidence states"
+
+- number: "03"
+  short_title: "APART RESEARCH"
+  category: "LLM safety & interpretability"
+  status: "Hackathon & independent follow-up"
+  title: "When recognising harm does not guarantee refusal"
+  summary: "Team Epoch’s jailbreak-brittleness investigation at the Global South AI Safety Hackathon, followed by an independent six-model study of harm recognition, refusal and scaling."
+  tags:
+    - "AI safety"
+    - "Jailbreaks"
+    - "Activation probes"
+    - "Model behaviour"
