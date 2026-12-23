@@ -1,8 +1,11 @@
-title: "Sankeerthana"
-description: "Research, writing, and ideas on AI safety, model introspection, and reliable AI."
+title: "Sankeerthana Satini"
+description: "Sankeerthana Satini is a PhD researcher at NTU Singapore, focusing on AI safety, mechanistic interpretability, trustworthy AI and AI in healthcare."
 
 url: "https://sankeerthana14.github.io"
 baseurl: ""
+
+plugins:
+  - jekyll-sitemap
 
 markdown: kramdown
 permalink: /writing/:title/
