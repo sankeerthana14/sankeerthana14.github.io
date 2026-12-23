@@ -12,7 +12,7 @@ tags:
   - Data provenance
   - Trustworthy AI
   - Agentic decision-making
-disclaimer: "This article provides a technical overview of ongoing collaborative research. The manuscript is currently under review. The findings are preliminary, and the controlled agentic evaluation measures action selection and document usage rather than real-world answer accuracy or deployed-agent reliability."
+disclaimer: "This article provides a technical overview of ongoing collaborative research. The manuscript is currently under review."
 ---
 
 <style>
