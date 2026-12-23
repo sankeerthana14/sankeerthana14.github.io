@@ -1,0 +1,81 @@
+# Academic outputs shown underneath the homepage research carousel.
+# To add a paper, add an item to the appropriate group. Your name
+# is highlighted automatically when written as Sankeerthana Satini.
+# Do not add a submitted manuscript's venue or private PDF link.
+# Confirm disclosure and anonymity requirements before listing it.
+sections:
+  - id: publications
+    title: "Publications."
+    groups:
+      - title: "Published papers & preprints"
+        items:
+          - title: "Creating Semi-supervised learning-based Adaptable Object Detection Models for Autonomous Service Robot"
+            authors:
+              - "Richard Chang"
+              - "Ramanpreet Singh Pahwa"
+              - "Jie Wang"
+              - "Lawrence Chen"
+              - "Sankeerthana Satini"
+              - "Kong Wah Wan"
+              - "David Hsu"
+            venue: "12th Conference on Learning Factories (CLF)"
+            year: 2022
+            field: "Computer vision"
+            type: "Proceedings on SSRN"
+            url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4075994"
+            link_label: "SSRN"
+
+          - title: "A Survey on Object Detection Performance with Different Data Distributions"
+            authors:
+              - "Ramanpreet Singh Pahwa"
+              - "Richard Chang"
+              - "Jie Wang"
+              - "Sankeerthana Satini"
+              - "Chandrashekar Viswanathan"
+              - "Yiming Du"
+              - "Vernica Jain"
+              - "Tai Pang Chen"
+              - "Kong-Wah Wan"
+            venue: "International Conference on Social Robotics (ICSR)"
+            year: 2021
+            field: "Computer vision"
+            type: "Conference paper"
+            url: "https://doi.org/10.1007/978-3-030-90525-5_48"
+            link_label: "Paper"
+
+      - title: "Manuscripts under review"
+        items:
+          - title: "Detecting Evidence Insufficiency for Gated Hallucination Mitigation in Medical Large Language Models"
+            year: 2026
+            field: "Medical LLM safety"
+            type: "Under review"
+            project_path: "/research/bridge/"
+
+          # The current draft is anonymous. Use only the already-public
+          # project name until the full citation can safely be disclosed.
+          - title: "PROVE-RAG"
+            year: 2026
+            field: "Trustworthy agentic RAG"
+            type: "Under review"
+            project_path: "/research/prove-rag/"
+
+  - id: presentations
+    title: "Posters & presentations."
+    groups:
+      - title: "Academic presentations"
+        items:
+          - title: "AI-Assisted Multimodal Source Prioritisation for Hospital-Acquired Carbapenemase-Producing Organism Transmission"
+            venue: "International Conference on AI in Medicine (iAIM), NTU LKCMedicine"
+            year: "Dec 2026"
+            field: "AI in healthcare"
+            type: "Poster presentation"
+            url: "https://event.ntu.edu.sg/iAIM"
+            link_label: "Event"
+
+          - title: "Do Medical Large Language Models Act on What They Know? Detecting and Mitigating Evidence-Insufficiency Hallucination via Internal Representations"
+            venue: "Healthcare AI Symposium (HAI)"
+            year: "Jul 2026"
+            field: "Medical LLM safety"
+            type: "Poster presentation"
+            url: "https://www.sginnovate.com/event/healthcare-ai-symposium-2026"
+            link_label: "Event"
