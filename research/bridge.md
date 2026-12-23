@@ -12,7 +12,7 @@ tags:
   - Activation steering
   - Evidence insufficiency
   - Model behaviour
-disclaimer: "This article provides a technical overview of ongoing collaborative research. The manuscript is currently under review. The findings are preliminary, and the experiments do not establish clinical safety or suitability for deployment."
+disclaimer: "This article provides a technical overview of ongoing collaborative research. The manuscript is currently under review."
 ---
 
 <style>
