@@ -2,7 +2,7 @@
 layout: default
 title: Home
 permalink: /
-description: "Research, writing and reflections on AI safety, interpretability and model behaviour."
+description: "Sankeerthana Satini is a PhD researcher at Nanyang Technological University (NTU), Singapore, working on AI safety, mechanistic interpretability, trustworthy AI and AI in healthcare."
 ---
 
 <style>
