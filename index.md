@@ -1217,9 +1217,7 @@ html {
 
     <p class="hero-description">
 
-      I'm interested in uncovering the mechanisms that drive language model behaviour, 
-      establishing meaningful connections between internal representations and observable responses, 
-      and using these insights to improve model safety.
+      Understanding the inner workings of language models to build safer, more reliable and trustworthy AI.
 
     </p>
 
