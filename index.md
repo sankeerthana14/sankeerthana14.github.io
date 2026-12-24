@@ -1217,7 +1217,7 @@ html {
 
     <p class="hero-description">
 
-      Understanding the inner workings of language models to build safer, more reliable and trustworthy AI.
+      Understanding the inner workings of language models to build safer, more reliable and trustworthy AI. My research brings together Mechanistic Interpretability and AI safety, with applications in domains such as Healthcare.
 
     </p>
 
